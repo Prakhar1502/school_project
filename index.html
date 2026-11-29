@@ -378,6 +378,8 @@ function monthIndexOf(st, d){ return (d.getFullYear() - st.startYear)*12 + d.get
 /* Core fee logic: what is billed so far this session, what is paid, what is left */
 function dues(s, st, asOf){
   asOf = asOf || new Date();
+  /* A student who left is only charged up to the day they left */
+  if(s.active === false && s.leftOn && /^\d{4}-\d{2}-\d{2}$/.test(s.leftOn)){ const l = dateOf(s.leftOn); if(l < asOf) asOf = l; }
   const c = st.cycle; const idx = monthIndexOf(st, asOf);
   let end;
   if(idx < 0) end = 0;
@@ -633,8 +635,8 @@ function viewStudents(){
   const q = f.q.trim().toLowerCase();
   let list = S.students.filter(s => f.showLeft ? s.active === false : s.active !== false);
   if(f.cls) list = list.filter(s => String(s.cls) === f.cls);
-  if(q) list = list.filter(s => [s.name, s.parentName, s.phone, s.roll, s.cls].some(v => String(v||"").toLowerCase().includes(q)));
-  list.sort((a,b) => classRank(a.cls) - classRank(b.cls) || String(a.section||"").localeCompare(String(b.section||"")) || (+a.roll||999) - (+b.roll||999) || a.name.localeCompare(b.name));
+  if(q) list = list.filter(s => [s.name, s.parentName, s.phone, s.cls].some(v => String(v||"").toLowerCase().includes(q)));
+  list.sort((a,b) => classRank(a.cls) - classRank(b.cls) || String(a.section||"").localeCompare(String(b.section||"")) || a.name.localeCompare(b.name));
   const classes = allClasses();
   return `
   <div class="ph">
@@ -662,7 +664,7 @@ function viewStudents(){
     ${list.length ? list.map(s => {
       const d = dues(s, st);
       return `<div class="row r-students click" data-act="open-student" data-id="${h(s.id)}">
-        <div class="who"><b>${h(s.name)}${s.sample?' <span class="chip mar">Sample</span>':""}</b><span>${s.roll?"Roll "+h(s.roll)+" · ":""}<span class="m-only">Class ${h(classLabel(s))} · </span>${h(s.parentName||"")}</span></div>
+        <div class="who"><b>${h(s.name)}${s.sample?' <span class="chip mar">Sample</span>':""}</b><span><span class="m-only">Class ${h(classLabel(s))}${s.parentName?" · ":""}</span>${h(s.parentName||"")}${s.active===false&&s.leftOn?" · Left "+fmtDate(s.leftOn):""}</span></div>
         <span class="c-class">${h(classLabel(s))}</span>
         <div class="who c-parent"><b style="font-weight:500">${h(s.parentName||"—")}</b><span class="num">${h(s.phone||"No number")}</span></div>
         <span class="c-fee amt" style="font-weight:500">${money(feeOf(s,st))}${s.feeMode==="custom"?'<div class="small muted" style="font-weight:400">custom</div>':""}</span>
@@ -914,7 +916,6 @@ function studentForm(s){
         <div class="field full"><label for="sf-name">Student name <span class="req">*</span></label><input class="input" id="sf-name" name="name" required value="${h(s.name)}" autofocus></div>
         <div class="field"><label for="sf-cls">Class <span class="req">*</span></label><select class="select" id="sf-cls" name="cls" required><option value="">Choose class</option>${classes.map(c => `<option value="${h(c)}" ${String(s.cls)===c?"selected":""}>${/^\d+$/.test(c)?"Class "+c:h(c)}</option>`).join("")}</select></div>
         <div class="field"><label for="sf-sec">Section</label><input class="input" id="sf-sec" name="section" value="${h(s.section)}" placeholder="A"></div>
-        <div class="field"><label for="sf-roll">Roll number</label><input class="input" id="sf-roll" name="roll" value="${h(s.roll)}" inputmode="numeric"></div>
         <fieldset class="field full feebox">
           <legend>Monthly fee <span class="req">*</span></legend>
           <label class="radio"><input type="radio" name="feeMode" value="class" ${mode==="class"?"checked":""}> <span><b>Same as class fee</b> <span class="muted" id="sf-clsfee"></span><br><span class="hint">Changes automatically when you change the class fee in Settings</span></span></label>
@@ -955,7 +956,7 @@ function studentForm(s){
       if(v.feeMode === "class" && (clsFee == null || clsFee === "")){ err.textContent = "Class " + v.cls + " has no fee set yet. Set it in Settings, or choose a custom fee."; err.hidden = false; return; }
       if(v.phone && !phoneOk(v.phone)){ err.textContent = "That WhatsApp number looks too short. Use the 10-digit mobile number."; err.hidden = false; return; }
       const doc = {
-        name: v.name.trim(), cls: v.cls, section: v.section.trim(), roll: v.roll.trim(),
+        name: v.name.trim(), cls: v.cls, section: v.section.trim(),
         feeMode: v.feeMode, monthlyFee: v.feeMode === "class" ? Math.round(+clsFee || 0) : Math.max(0, Math.round(+v.monthlyFee || 0)), parentName: v.parentName.trim(), phone: v.phone.trim(),
         joinMonth: v.joinMonth || "", openingBalance: Math.round(+v.openingBalance || 0), otherDues: Math.max(0, Math.round(+v.otherDues || 0)),
         otherLabel: v.otherLabel.trim(), notes: v.notes.trim()
@@ -989,12 +990,12 @@ function studentDetail(id){
   <div class="modal-b">
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
       <dl class="dl">
-        <dt>Class</dt><dd>${h(classLabel(s))}${s.roll?" · Roll "+h(s.roll):""}</dd>
+        <dt>Class</dt><dd>${h(classLabel(s))}</dd>
         <dt>Parent</dt><dd>${h(s.parentName||"—")}</dd>
         <dt>WhatsApp</dt><dd class="num">${h(s.phone||"Not added")}</dd>
         <dt>Monthly fee</dt><dd>${money(feeOf(s,st))} <span class="small muted">${s.feeMode==="custom"?"custom for this student":"class "+h(s.cls)+" fee"}</span></dd>
         ${s.notes?`<dt>Notes</dt><dd>${h(s.notes)}</dd>`:""}
-        ${s.active===false?`<dt>Status</dt><dd><span class="chip">Left school</span></dd>`:""}
+        ${s.active===false?`<dt>Status</dt><dd><span class="chip">Left school${s.leftOn?" on "+fmtDate(s.leftOn):""}</span>${s.leftReason?" "+h(s.leftReason):""}</dd>`:""}
       </dl>
       <div style="text-align:right">
         <div class="small muted">${d.pending>0?"Pending now":"Balance"}</div>
@@ -1016,7 +1017,8 @@ function studentDetail(id){
     </div>
   </div>
   <div class="modal-f">
-    <button class="btn" data-act="edit-student" data-id="${h(s.id)}" style="margin-right:auto">Edit details</button>
+    <button class="btn" data-act="edit-student" data-id="${h(s.id)}">Edit details</button>
+    <button class="btn btn-danger" data-act="${s.active===false?"rejoin":"leave"}" data-id="${h(s.id)}" style="margin-right:auto">${s.active===false?"Mark as studying again":"Student left school"}</button>
     ${d.pending>0 && phoneOk(s.phone) ? `<a class="btn btn-wa" href="${h(waLink(s.phone, reminderText(s, st, lang)))}" target="_blank" rel="noopener" data-act="reminded" data-id="${h(s.id)}">${ICONS.wa}Send reminder</a>` : ""}
     <button class="btn btn-primary" data-act="pay" data-id="${h(s.id)}">${ICONS.rupee}Record payment</button>
   </div>`);
@@ -1034,7 +1036,7 @@ function payPicker(){
     const inp = r.querySelector("#pp-q"), box = r.querySelector("#pp-list");
     const draw = () => {
       const q = inp.value.trim().toLowerCase();
-      const m = list.filter(s => !q || [s.name, s.parentName, s.cls, classLabel(s), s.roll].some(v => String(v||"").toLowerCase().includes(q))).slice(0, 60);
+      const m = list.filter(s => !q || [s.name, s.parentName, s.cls, classLabel(s)].some(v => String(v||"").toLowerCase().includes(q))).slice(0, 60);
       box.innerHTML = m.map(s => { const d = dues(s, st); return `<div class="row click" style="grid-template-columns:1fr auto" data-act="pay" data-id="${h(s.id)}"><div class="who"><b>${h(s.name)}</b><span>Class ${h(classLabel(s))} · ${h(s.parentName||"")}</span></div><span class="amt ${d.pending>0?"bad":"good"}">${d.pending>0?money(d.pending):"Paid"}</span></div>`; }).join("") || `<div class="empty">No student found</div>`;
     };
     inp.addEventListener("input", draw); draw();
@@ -1136,6 +1138,37 @@ function receiptModal(id, p, justSaved){
   }});
 }
 
+function leaveModal(id){
+  const s = S.students.find(x => x.id === id); if(!s) return;
+  const st = settings(); const d = dues(s, st);
+  openModal(`${modalHead(s.name + " left school")}
+  <form id="leave-form">
+    <div class="modal-b">
+      <p style="margin:0">${h(s.name)} (Class ${h(classLabel(s))}) will move to the <b>Left school</b> list:</p>
+      <ul style="margin:0;padding-left:20px">
+        <li>No more fees are counted, and they won't appear in pending fees or reminders.</li>
+        <li>Their details, payments and receipts are kept. You can bring them back any time.</li>
+      </ul>
+      ${d.pending > 0 ? `<div class="banner bad" style="margin:0"><span>${h(s.name)} still owes <b>${money(d.pending)}</b> (${h(monthsText(s, d, st, "en"))}). Record any payment before marking them as left, or this amount won't show in pending fees.</span></div>` : ""}
+      <div class="field"><label for="lv-date">Left on</label><input class="input" id="lv-date" name="leftOn" type="date" value="${ymd(new Date())}" required></div>
+      <div class="field"><label for="lv-note">Reason (optional)</label><input class="input" id="lv-note" name="leftReason" placeholder="Transferred, moved city, passed out…"></div>
+    </div>
+    <div class="modal-f">
+      <button type="button" class="btn" data-act="close">Cancel</button>
+      ${d.pending > 0 ? `<button type="button" class="btn" data-act="pay" data-id="${h(s.id)}">${ICONS.rupee}Record payment first</button>` : ""}
+      <button type="submit" class="btn btn-danger">Mark as left school</button>
+    </div>
+  </form>`, {onMount: r => {
+    r.querySelector("#leave-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const v = Object.fromEntries(new FormData(e.target).entries());
+      const btn = r.querySelector("button[type=submit]"); btn.disabled = true;
+      const patch = {active: false, leftOn: v.leftOn, leftReason: v.leftReason.trim()};
+      if(await guardedWrite(() => store.updateStudent(id, patch), s.name + " moved to Left school")) closeModal(); else btn.disabled = false;
+    });
+  }});
+}
+
 /* ---------- receipts (PDF) ---------- */
 function byTime(a,b){ return (a.date + (a.at||"")).localeCompare(b.date + (b.at||"")); }
 function paymentsUpTo(s, p, include){
@@ -1223,7 +1256,7 @@ async function drawReceipt(s, p, st){
   /* Student box */
   const bh = 236; rrect(g, M, y, IW, bh, 18); g.fillStyle = SOFT; g.fill();
   const colW = IW/2 - 48;
-  const fld = [["Student", s.name], ["Class", classLabel(s) + (s.roll ? "   ·   Roll " + s.roll : "")], ["Parent / guardian", s.parentName || "—"], ["Monthly fee", "₹" + plain(feeOf(s, st))]];
+  const fld = [["Student", s.name], ["Class", classLabel(s)], ["Parent / guardian", s.parentName || "—"], ["Monthly fee", "₹" + plain(feeOf(s, st))]];
   fld.forEach((f, i) => {
     const x = M + 36 + (i % 2) * (IW/2), yy = y + 62 + Math.floor(i/2) * 104;
     g.textAlign = "left"; g.font = RF(400, 22); g.fillStyle = MUT; g.fillText(f[0], x, yy);
@@ -1343,7 +1376,7 @@ function parseCSV(text){
 function csvCell(v){ v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }
 const CSV_MAP = {
   name:["name","student","student name","studentname"], cls:["class","std","standard","grade"], section:["section","sec","div","division"],
-  roll:["roll","roll no","roll number","rollno"], parentName:["parent","parent name","father","father name","father's name","guardian"],
+  parentName:["parent","parent name","father","father name","father's name","guardian"],
   phone:["phone","mobile","whatsapp","whatsapp number","mobile number","contact","phone number"],
   monthlyFee:["fee","monthly fee","monthly_fee","fees","tuition"], openingBalance:["previous dues","opening","opening balance","arrears","old dues","previous"]
 };
@@ -1351,12 +1384,12 @@ function importModal(){
   openModal(`${modalHead("Import students from CSV")}
   <div class="modal-b">
     <p style="margin:0">In Excel, put one student per row with these column headings, then use <b>File › Save As › CSV</b>:</p>
-    <div class="preview" style="background:var(--bg);font-family:ui-monospace,monospace;font-size:13px">Name,Class,Section,Roll,Parent,Phone,Monthly Fee,Previous Dues
-Aarav Sharma,5,A,12,Rakesh Sharma,9876543210,1200,0</div>
+    <div class="preview" style="background:var(--bg);font-family:ui-monospace,monospace;font-size:13px">Name,Class,Section,Parent,Phone,Monthly Fee,Previous Dues
+Aarav Sharma,5,A,Rakesh Sharma,9876543210,1200,0</div>
     <p class="small muted" style="margin:0">Only Name and Class are required. If Monthly Fee is empty, the class fee from Settings is used.</p>
     <div id="imp-status"></div>
   </div>
-  <div class="modal-f"><button class="btn" data-act="copy" data-text="Name,Class,Section,Roll,Parent,Phone,Monthly Fee,Previous Dues">${ICONS.copy}Copy headings</button><button class="btn btn-primary" data-act="pick-csv">${ICONS.upload}Choose CSV file</button></div>`);
+  <div class="modal-f"><button class="btn" data-act="copy" data-text="Name,Class,Section,Parent,Phone,Monthly Fee,Previous Dues">${ICONS.copy}Copy headings</button><button class="btn btn-primary" data-act="pick-csv">${ICONS.upload}Choose CSV file</button></div>`);
 }
 async function handleCSV(file){
   const status = $("#imp-status"); if(!status) return;
@@ -1373,7 +1406,7 @@ async function handleCSV(file){
     const map = {nur:"Nursery", nursery:"Nursery", lkg:"LKG", ukg:"UKG"}; if(map[cls.toLowerCase()]) cls = map[cls.toLowerCase()];
     const custom = g("monthlyFee") !== "";
     const fee = custom ? Math.round(+g("monthlyFee").replace(/[^\d.]/g,"") || 0) : Math.round(+st.classFees[cls] || 0);
-    return { name:g("name"), cls, section:g("section"), roll:g("roll"), parentName:g("parentName"), phone:g("phone"), monthlyFee:fee, feeMode: custom ? "custom" : "class",
+    return { name:g("name"), cls, section:g("section"), parentName:g("parentName"), phone:g("phone"), monthlyFee:fee, feeMode: custom ? "custom" : "class",
       openingBalance: Math.round(+g("openingBalance").replace(/[^\d.-]/g,"") || 0), otherDues:0, otherLabel:"", notes:"", joinMonth:"", active:true, payments:[], createdAt:new Date().toISOString() };
   }).filter(x => x.name && x.cls);
   status.innerHTML = `<p><b>${items.length} students</b> found. <button class="btn btn-primary btn-sm" id="imp-go">Import them</button></p><div class="progress" hidden><div style="width:0"></div></div>`;
@@ -1390,11 +1423,11 @@ async function handleCSV(file){
 }
 async function exportCSV(){
   const st = settings(); const key = sessionKey(st);
-  const head = ["Name","Class","Section","Roll","Parent","Phone","Monthly Fee","Previous Dues","Other Charges","Paid "+key,"Pending","Pending For","Status"];
+  const head = ["Name","Class","Section","Parent","Phone","Monthly Fee","Previous Dues","Other Charges","Paid "+key,"Pending","Pending For","Status"];
   const lines = [head.join(",")];
   S.students.slice().sort((a,b) => classRank(a.cls) - classRank(b.cls) || a.name.localeCompare(b.name)).forEach(s => {
     const d = dues(s, st);
-    lines.push([s.name, s.cls, s.section, s.roll, s.parentName, s.phone, feeOf(s,st), s.openingBalance||0, s.otherDues||0, d.paid, d.pending, d.pending>0?monthsText(s,d,st,"en"):"", s.active===false?"Left":"Studying"].map(csvCell).join(","));
+    lines.push([s.name, s.cls, s.section, s.parentName, s.phone, feeOf(s,st), s.openingBalance||0, s.otherDues||0, d.paid, d.pending, d.pending>0?monthsText(s,d,st,"en"):"", s.active===false?"Left":"Studying"].map(csvCell).join(","));
   });
   lines.push(""); lines.push("Payments"); lines.push(["Date","Student","Class","Amount","Mode","Receipt","Session","Note"].join(","));
   const pays = []; S.students.forEach(s => (s.payments||[]).forEach(p => pays.push({s,p})));
@@ -1523,11 +1556,12 @@ document.addEventListener("click", async e => {
     const text = st.schoolName + " – pending fees as of " + fmtDate(ymd(new Date())) + "\n\n" + list.map((x,i) => (i+1) + ". " + x.s.name + " (Class " + classLabel(x.s) + ") – " + money(x.d.pending) + " – " + monthsText(x.s, x.d, st, "en")).join("\n") + "\n\nTotal: " + money(total);
     copyText(text); return;
   }
-  if(act === "leave" || act === "rejoin"){
+  if(act === "rejoin"){
     const s = S.students.find(x => x.id === id);
-    if(await guardedWrite(() => store.updateStudent(id, {active: act === "rejoin"}), act === "rejoin" ? s.name + " is studying again" : s.name + " marked as left school")) closeModal();
+    if(await guardedWrite(() => store.updateStudent(id, {active: true, leftOn: ""}), s.name + " is studying again")) closeModal();
     return;
   }
+  if(act === "leave"){ leaveModal(id); return; }
   if(act === "del-pay"){
     const s = S.students.find(x => x.id === id); const p = (s.payments||[]).find(x => x.id === el.dataset.pid);
     confirmModal("Delete this payment?", `${money(p.amount)} on ${fmtDate(p.date)} will be removed from ${h(s.name)}'s record, and their pending fees will go up by that amount.`, "Delete payment", true, async () => {

@@ -20,7 +20,7 @@ There are two ways to run it, with the same app either way:
 
 ## Features
 
-- **Students:** name, class, section, roll number, parent, WhatsApp number. Import a whole class from an Excel CSV.
+- **Students:** name, class, section, parent, WhatsApp number. Import a whole class from an Excel CSV. Mark students who leave; fees stop on their leaving date and their history is kept.
 - **Fees:** monthly, quarterly, half-yearly or yearly collection. Each student is either on their **class fee** or has a **custom fee** (discounts, siblings, transport). Covers mid-session admissions, previous dues and one-time charges.
 - **Pending fees:** works out exactly which months are unpaid, handles part payments, and filters by class or months overdue.
 - **WhatsApp reminders:** one tap opens WhatsApp with a polite, pre-written message for that parent. English and Hindi templates, both editable.
