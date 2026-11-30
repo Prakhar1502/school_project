@@ -64,6 +64,44 @@ Every payment gets a printable A5 PDF receipt. It shows the school name and addr
 - **All receipts at once:** on the **Payments** page, choose a period, then **All receipts (PDF)**. You get one PDF with one receipt per page.
 - Set the address, signatory name and a bottom note in **Settings → School and session**.
 
+## Setting up classes, subjects and fees
+
+In **Settings**:
+- **Institute and session:** name, registration no., address, phone numbers, and the date ID cards are valid until.
+- **Classes and subjects:** tick the classes you teach and list each class's subjects (for example *Maths, Science, English* for 6–8 and *Maths, Science* for 9–10). Set the maximum marks for FA 1–4, Half Yearly and Final.
+- **Fees:** monthly fee per class, and which months are charged at **Half** or **No fee** (for example May and June).
+- **Pictures:** upload your logo (printed on receipts and ID cards) and a picture for the bottom of receipts, such as your payment QR codes.
+
+## Students and photos
+
+**Students → Add student** has the full registration form. Tap **Add photo** to take a picture with the phone camera or pick one from the gallery; it's cropped to passport shape automatically.
+
+To add many students at once, use **Students → Import** and choose your Google Form responses sheet (Excel or CSV). Students already in the register are skipped, so you can import the same sheet again after new admissions.
+
+## Recording payments for a month
+
+When recording a payment, **For month** picks which month it's for, just like the month columns in a paper register. Leave it on *Oldest dues first* to clear the oldest unpaid month automatically.
+
+## Marks and weekly tests
+
+**Marks → Exams:** pick the class and exam, type marks (type **AB** for absent; press Enter to move down), then **Save marks**. The green WhatsApp button sends that student's marks to the parent.
+
+**Marks → Weekly tests → New test:** enter the date, class, subject, topic and maximum marks, then everyone's marks.
+
+Each student's details page has a **Marks** tab with all their exams and tests.
+
+## ID cards
+
+Open a student and tap **ID card** to download it as an image or a card-size PDF. On the **Students** page, choose a class and tap **ID cards** to get the whole class on A4 sheets (10 per page) to print and cut.
+
+## Birthdays
+
+**Birthdays** (under **More** on the phone) lists today's and upcoming birthdays. **Birthday card** makes a card with the student's photo to download or share; **Send wish** opens WhatsApp with a birthday message. Today's birthdays also appear on the home page.
+
+## Full backup
+
+**Settings → Backup → Download full backup** saves everything, photos included, in one file. **Restore from backup** loads such a file (for example on a new laptop, or to move from the laptop version to the online version).
+
 ## Backups
 
 - A copy of the data is saved every day in `data/backups/` (the last 60 days are kept).

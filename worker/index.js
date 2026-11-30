@@ -22,6 +22,9 @@ const COOKIE = "fee_register_token";
 const TOKEN_DAYS = 365;
 const MAX_BODY = 1_500_000; // D1 rows hold up to 2 MB; keep well under
 const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+const BLOB_RE = /^[A-Za-z0-9_.-]{1,96}$/;
+const DOC_COLLECTIONS = ["tests"];
+const MAX_BLOB = 1_400_000; // one picture, as a data: URL
 const MAX_FAILS = 8;       // wrong PINs allowed per IP …
 const FAIL_WINDOW = 600;   // … per 10 minutes
 
@@ -34,6 +37,8 @@ async function ensureSchema(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)"),
     db.prepare("CREATE TABLE IF NOT EXISTS tokens (token_hash TEXT PRIMARY KEY, created INTEGER NOT NULL, agent TEXT)"),
     db.prepare("CREATE TABLE IF NOT EXISTS login_failures (ip TEXT NOT NULL, ts INTEGER NOT NULL)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS docs (col TEXT NOT NULL, id TEXT NOT NULL, doc TEXT NOT NULL, updated TEXT NOT NULL, PRIMARY KEY (col, id))"),
+    db.prepare("CREATE TABLE IF NOT EXISTS blobs (k TEXT PRIMARY KEY, v TEXT NOT NULL, updated TEXT NOT NULL)"),
     db.prepare("INSERT OR IGNORE INTO kv (k, v) VALUES ('rev', '0')"),
   ]);
   schemaReady = true;
@@ -152,13 +157,56 @@ async function handleApi(request, env, url) {
     const revRow = await db.prepare("SELECT v FROM kv WHERE k = 'rev'").first();
     const rev = +(revRow ? revRow.v : 0);
     if (since === String(rev)) return json(200, { rev, changed: false });
-    const [studs, set] = await db.batch([
+    const [studs, set, tst] = await db.batch([
       db.prepare("SELECT id, doc FROM students"),
       db.prepare("SELECT v FROM kv WHERE k = 'settings'"),
+      db.prepare("SELECT id, doc FROM docs WHERE col = 'tests'"),
     ]);
     const students = studs.results.map(r => ({ ...JSON.parse(r.doc), id: r.id }));
     const settings = set.results.length ? JSON.parse(set.results[0].v) : null;
-    return json(200, { rev, students, settings });
+    const tests = tst.results.map(r => ({ ...JSON.parse(r.doc), id: r.id }));
+    return json(200, { rev, students, settings, tests });
+  }
+
+  const bm = path.match(/^\/api\/blobs\/([^/]+)$/);
+  if (bm) {
+    const key = decodeURIComponent(bm[1]);
+    if (!BLOB_RE.test(key)) return json(404, { error: "Not found" });
+    if (method === "GET") {
+      const row = await db.prepare("SELECT v FROM blobs WHERE k = ?").bind(key).first();
+      return json(200, { data: row ? row.v : null });
+    }
+    if (method === "DELETE") {
+      await db.prepare("DELETE FROM blobs WHERE k = ?").bind(key).run();
+      return json(200, { ok: true });
+    }
+    if (method === "PUT") {
+      let body;
+      try { body = await readBody(request); } catch (e) { return json(400, { error: e.message || "Bad data" }); }
+      const data = body.data;
+      if (typeof data !== "string" || !data.startsWith("data:image/") || data.length > MAX_BLOB)
+        return json(400, { error: "That picture couldn't be saved. Try a smaller image." });
+      await db.prepare("INSERT INTO blobs (k, v, updated) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, updated = excluded.updated")
+        .bind(key, data, new Date().toISOString()).run();
+      return json(200, { ok: true });
+    }
+    return json(405, { error: "Not allowed" });
+  }
+
+  const dm = path.match(/^\/api\/docs\/([^/]+)\/([^/]+)$/);
+  if (dm && (method === "PUT" || method === "DELETE")) {
+    const col = dm[1], id = decodeURIComponent(dm[2]);
+    if (!DOC_COLLECTIONS.includes(col) || !ID_RE.test(id)) return json(404, { error: "Not found" });
+    if (method === "DELETE") {
+      await db.prepare("DELETE FROM docs WHERE col = ? AND id = ?").bind(col, id).run();
+    } else {
+      let body;
+      try { body = await readBody(request); } catch (e) { return json(400, { error: e.message || "Bad data" }); }
+      delete body.id;
+      await db.prepare("INSERT INTO docs (col, id, doc, updated) VALUES (?, ?, ?, ?) ON CONFLICT(col, id) DO UPDATE SET doc = excluded.doc, updated = excluded.updated")
+        .bind(col, id, JSON.stringify(body), new Date().toISOString()).run();
+    }
+    return json(200, { rev: await bump(db) });
   }
 
   if (path === "/api/info" && method === "GET") {

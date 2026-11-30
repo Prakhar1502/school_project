@@ -36,8 +36,11 @@ DATA = os.path.join(BASE, "data")
 BACKUPS = os.path.join(DATA, "backups")
 DB_PATH = os.path.join(DATA, "fees.db")
 INDEX = os.path.join(BASE, "index.html")
-MAX_BODY = 2 * 1024 * 1024
+MAX_BODY = 4 * 1024 * 1024
 ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+BLOB_RE = re.compile(r"^[A-Za-z0-9_.-]{1,96}$")
+DOC_COLLECTIONS = ("tests",)
+MAX_BLOB = 3 * 1024 * 1024
 COOKIE = "fee_register_token"
 TOKEN_DAYS = 365
 
@@ -60,6 +63,8 @@ def init_db():
             CREATE TABLE IF NOT EXISTS students (id TEXT PRIMARY KEY, doc TEXT NOT NULL, updated TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS tokens (token_hash TEXT PRIMARY KEY, created TEXT NOT NULL, agent TEXT);
+            CREATE TABLE IF NOT EXISTS docs (col TEXT NOT NULL, id TEXT NOT NULL, doc TEXT NOT NULL, updated TEXT NOT NULL, PRIMARY KEY (col, id));
+            CREATE TABLE IF NOT EXISTS blobs (k TEXT PRIMARY KEY, v TEXT NOT NULL, updated TEXT NOT NULL);
             """
         )
         con.execute("INSERT OR IGNORE INTO kv (k, v) VALUES ('rev', '0')")
@@ -300,7 +305,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     d["id"] = sid
                     students.append(d)
                 settings = kv_get(con, "settings")
-            return self.send_json(200, {"rev": rev, "students": students, "settings": json.loads(settings) if settings else None})
+                tests = []
+                for did, doc in con.execute("SELECT id, doc FROM docs WHERE col='tests'"):
+                    d = json.loads(doc)
+                    d["id"] = did
+                    tests.append(d)
+            return self.send_json(200, {"rev": rev, "students": students, "settings": json.loads(settings) if settings else None, "tests": tests})
+        m = re.fullmatch(r"/api/blobs/([^/]+)", u.path)
+        if m and BLOB_RE.match(m.group(1)):
+            with LOCK, connect() as con:
+                row = con.execute("SELECT v FROM blobs WHERE k=?", (m.group(1),)).fetchone()
+            return self.send_json(200, {"data": row[0] if row else None})
         if u.path == "/api/info":
             port = self.server.server_address[1]
             return self.send_json(200, {"lan_urls": ["http://%s:%d" % (ip, port) for ip in lan_ips()]})
@@ -345,6 +360,37 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if u.path == "/api/settings" and method == "PUT":
             with LOCK, connect() as con:
                 kv_set(con, "settings", json.dumps(body, ensure_ascii=False))
+                rev = bump(con)
+            return self.send_json(200, {"rev": rev})
+
+        m = re.fullmatch(r"/api/blobs/([^/]+)", u.path)
+        if m:
+            key = m.group(1)
+            if not BLOB_RE.match(key):
+                return self.send_json(404, {"error": "Not found"})
+            with LOCK, connect() as con:
+                if method == "DELETE":
+                    con.execute("DELETE FROM blobs WHERE k=?", (key,))
+                elif method == "PUT":
+                    data = body.get("data")
+                    if not isinstance(data, str) or not data.startswith("data:image/") or len(data) > MAX_BLOB:
+                        return self.send_json(400, {"error": "That picture couldn't be saved. Try a smaller image."})
+                    con.execute("INSERT INTO blobs (k, v, updated) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET v=excluded.v, updated=excluded.updated", (key, data, now_iso()))
+                else:
+                    return self.send_json(405, {"error": "Not allowed"})
+            return self.send_json(200, {"ok": True})
+
+        m = re.fullmatch(r"/api/docs/([^/]+)/([^/]+)", u.path)
+        if m:
+            col, did = m.group(1), m.group(2)
+            if col not in DOC_COLLECTIONS or not ID_RE.match(did) or method == "PATCH":
+                return self.send_json(404, {"error": "Not found"})
+            with LOCK, connect() as con:
+                if method == "DELETE":
+                    con.execute("DELETE FROM docs WHERE col=? AND id=?", (col, did))
+                else:
+                    con.execute("INSERT INTO docs (col, id, doc, updated) VALUES (?, ?, ?, ?) ON CONFLICT(col, id) DO UPDATE SET doc=excluded.doc, updated=excluded.updated",
+                                (col, did, json.dumps(body, ensure_ascii=False), now_iso()))
                 rev = bump(con)
             return self.send_json(200, {"rev": rev})
 

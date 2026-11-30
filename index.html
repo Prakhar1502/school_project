@@ -157,6 +157,12 @@ main{padding:24px 28px 40px;min-width:0;max-width:1180px;width:100%}
 .r-pending{grid-template-columns:minmax(0,1.8fr) minmax(0,1.6fr) 110px auto}
 .r-pay{grid-template-columns:96px minmax(0,1.8fr) 90px 90px 110px}
 .who{min-width:0}
+.who-av{display:flex;gap:10px;align-items:center}
+.who .avatar,.who-av .avatar,.mtable .avatar{display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1}
+.who .avatar.has-photo,.who-av .avatar.has-photo{color:transparent}
+.who-t{min-width:0;display:block}
+.who-av .who-t b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who-av .who-t > span{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .who b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .who span{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .amt{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
@@ -235,6 +241,36 @@ fieldset.feebox legend{font-size:13px;font-weight:600;padding:0 4px}
 .mcell.paid{background:var(--good-soft);color:var(--good)}
 .mcell.unpaid{background:var(--bad-soft);color:var(--bad)}
 .mcell.part{background:var(--marigold-soft);color:var(--marigold)}
+.mtable.entry td{padding:6px}
+.mtable.entry input.mk{width:64px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:7px 4px;background:var(--surface);min-height:36px}
+.mtable.entry input.mk:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+input.mk.bad{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+.mtable.entry tbody th{min-width:180px;max-width:240px}
+.sticky-save{position:sticky;bottom:0;background:var(--surface);border-radius:0 0 var(--radius) var(--radius)}
+@media (max-width:820px){.sticky-save{bottom:64px}}
+.r-tests{grid-template-columns:96px minmax(0,1fr) 120px 100px}
+@media (max-width:820px){.r-tests{grid-template-columns:minmax(0,1fr) auto}.r-tests > span.small{display:none}.r-tests > span:nth-child(3){display:none}}
+.tm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;max-height:46vh;overflow-y:auto;padding:2px}
+.tm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.tm-row input.mk{width:80px;text-align:center}
+.sec-h{font-size:17px;margin:20px 0 10px}
+.bday-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.bday{display:flex;gap:14px;align-items:center;padding:14px;border-left:4px solid var(--marigold)}
+.more-list{gap:6px}
+.more-item{display:flex;gap:12px;align-items:center;padding:14px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;border:1px solid var(--line)}
+.more-item svg{width:22px;height:22px;color:var(--accent)}
+.more-item .chip{margin-left:auto}
+.sd-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sd-tabs{align-self:flex-start}
+.dl.two{grid-template-columns:max-content 1fr;}
+@media (min-width:700px){.dl.two{grid-template-columns:max-content 1fr max-content 1fr}}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.mtable{border-collapse:collapse;width:100%;font-size:14px}
+.mtable th,.mtable td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.mtable thead th{background:var(--bg);font-size:12.5px;font-weight:700;color:var(--muted)}
+.mtable tbody th{text-align:left;font-weight:600}
+.mtable tr.tot td,.mtable tr.tot th{font-weight:700;background:var(--bg)}
+.mtable tr:last-child td,.mtable tr:last-child th{border-bottom:none}
 .sumline{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .sumline:last-child{border-bottom:none}
 .sumline.total{font-weight:700;font-size:16px}
@@ -253,6 +289,23 @@ fieldset.feebox legend{font-size:13px;font-weight:600;padding:0 4px}
 .cfee{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .cfee .field label{font-weight:500;color:var(--muted)}
 code.ph-tag{background:var(--bg);padding:1px 6px;border-radius:5px;font-size:12.5px;cursor:pointer;border:1px solid var(--line)}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--accent-soft) center/cover no-repeat;color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;overflow:hidden}
+.avatar.lg{width:72px;height:90px;border-radius:12px;font-size:22px}
+.avatar.xl{width:120px;height:150px;border-radius:14px;font-size:34px;border:1px solid var(--line)}
+.avatar.has-photo{color:transparent}
+.sf-top{display:flex;gap:18px;align-items:flex-start}
+.photo-edit{display:flex;flex-direction:column;gap:8px;align-items:center}
+@media (max-width:600px){.sf-top{flex-direction:column;align-items:stretch}.photo-edit{flex-direction:row;justify-content:flex-start}.avatar.xl{width:96px;height:120px}}
+h3.fsec{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:6px 0 -4px;font-family:var(--font-body);font-weight:700}
+.chk{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13.5px;cursor:pointer;background:var(--surface)}
+.chk input{accent-color:var(--accent)}
+.subj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:6px}
+.subj-row{display:grid;grid-template-columns:80px 1fr;gap:8px;align-items:center}
+.subj-row[hidden]{display:none}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.pic{display:flex;gap:14px;align-items:flex-start}
+.pic-box{width:150px;height:96px;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;background:#fff;overflow:hidden;flex:none}
+.pic-box img{max-width:100%;max-height:100%}
 .progress{height:8px;background:var(--bg);border-radius:99px;overflow:hidden}
 .progress > div{height:100%;background:var(--accent);transition:width .2s}
 </style>
@@ -277,7 +330,7 @@ code.ph-tag{background:var(--bg);padding:1px 6px;border-radius:5px;font-size:12.
 </div>
 <nav class="tabbar" id="tabBar" aria-label="Main menu"></nav>
 <div id="modalRoot"></div>
-<input type="file" id="csvFile" accept=".csv,text/csv" hidden>
+<input type="file" id="csvFile" accept=".csv,text/csv,.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
 
 <script>
 (function(){
@@ -287,6 +340,8 @@ code.ph-tag{background:var(--bg);padding:1px 6px;border-radius:5px;font-size:12.
 const MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const MN_HI = ["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
 const CLASS_ORDER = ["Nursery","LKG","UKG","1","2","3","4","5","6","7","8","9","10","11","12"];
+const EXAMS = [{k:"FA1", l:"FA 1"}, {k:"FA2", l:"FA 2"}, {k:"FA3", l:"FA 3"}, {k:"FA4", l:"FA 4"}, {k:"HY", l:"Half Yearly"}, {k:"FINAL", l:"Final"}];
+const BLOOD_GROUPS = ["A+","A-","B+","B-","AB+","AB-","O+","O-"];
 const today0 = new Date();
 const DEFAULT_START_YEAR = today0.getMonth() >= 3 ? today0.getFullYear() : today0.getFullYear() - 1;
 const DEFAULT_SETTINGS = {
@@ -298,11 +353,21 @@ const DEFAULT_SETTINGS = {
   dueDay: 10,
   lang: "en",
   classFees: {},
+  regNo: "",
+  classes: [],            /* classes taught; empty = all */
+  subjects: {},           /* class -> ["Maths", ...] */
+  defaultSubjects: ["Maths", "Science", "English"],
+  examMax: {FA1: 20, FA2: 20, FA3: 20, FA4: 20, HY: 80, FINAL: 80},
+  monthRates: {},         /* calendar month 1–12 -> 1 | 0.5 | 0 */
+  idValidUntil: "",
+  logoV: 0, receiptImgV: 0,
   templates: {
-    en: "Dear {parent}, this is a gentle reminder that the school fee of ₹{amount} for {student} (Class {class}) is pending for {months}. Kindly pay at the earliest. Please ignore if already paid. Thank you – {school}",
-    hi: "आदरणीय {parent} जी, नमस्ते। {student} (कक्षा {class}) की ₹{amount} स्कूल फीस ({months}) बकाया है। कृपया जल्द से जल्द जमा करें। यदि जमा कर दी है तो कृपया इस संदेश को अनदेखा करें। धन्यवाद – {school}",
-    receipt_en: "Dear {parent}, we have received ₹{paid} towards {student}'s school fee on {date} (Receipt {receipt}). The receipt is attached. Balance pending: ₹{amount}. Thank you – {school}",
-    receipt_hi: "आदरणीय {parent} जी, {student} की स्कूल फीस के ₹{paid} दिनांक {date} को प्राप्त हुए (रसीद {receipt})। रसीद संलग्न है। शेष बकाया: ₹{amount}। धन्यवाद – {school}"
+    en: "Dear {parent}, this is a gentle reminder that the fee of ₹{amount} for {student} (Class {class}) is pending for {months}. Kindly pay at the earliest. Please ignore if already paid. Thank you – {school}",
+    hi: "आदरणीय {parent} जी, नमस्ते। {student} (कक्षा {class}) की ₹{amount} फीस ({months}) बकाया है। कृपया जल्द से जल्द जमा करें। यदि जमा कर दी है तो कृपया इस संदेश को अनदेखा करें। धन्यवाद – {school}",
+    receipt_en: "Dear {parent}, we have received ₹{paid} towards {student}'s fee on {date} (Receipt {receipt}). The receipt is attached. Balance pending: ₹{amount}. Thank you – {school}",
+    receipt_hi: "आदरणीय {parent} जी, {student} की फीस के ₹{paid} दिनांक {date} को प्राप्त हुए (रसीद {receipt})। रसीद संलग्न है। शेष बकाया: ₹{amount}। धन्यवाद – {school}",
+    birthday_en: "Happy Birthday {student}! 🎂 Wishing you a wonderful year full of happiness, good health and success. – Team {school}",
+    birthday_hi: "जन्मदिन की हार्दिक शुभकामनाएँ {student}! 🎂 आपका आने वाला वर्ष खुशियों, अच्छे स्वास्थ्य और सफलता से भरा हो। – {school} परिवार"
   }
 };
 const ICONS = {
@@ -318,14 +383,21 @@ const ICONS = {
   download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  idcard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/></svg>',
+  cake:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0"/><path d="M12 12V8M12 5.5c.8-.6.8-1.6 0-2.5-.8.9-.8 1.9 0 2.5z"/></svg>',
+  marks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>',
+  more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
   receipt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
   copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>'
 };
 const ROUTES = [
-  {id:"dashboard", label:"Home", icon:"home"},
-  {id:"students", label:"Students", icon:"students"},
-  {id:"pending", label:"Pending fees", short:"Pending", icon:"pending"},
+  {id:"dashboard", label:"Home", icon:"home", tab:true},
+  {id:"students", label:"Students", icon:"students", tab:true},
+  {id:"pending", label:"Pending fees", short:"Pending", icon:"pending", tab:true},
   {id:"payments", label:"Payments", icon:"payments"},
+  {id:"marks", label:"Marks", icon:"marks", tab:true},
+  {id:"birthdays", label:"Birthdays", icon:"cake"},
   {id:"settings", label:"Settings", icon:"settings"}
 ];
 
@@ -333,9 +405,10 @@ const ROUTES = [
 const S = {
   db:null, user:null, canWrite:true, readOnlyReason:"",
   loading:true, offline:false, noDb:false,
-  settingsRaw:null, students:[], studentsLoaded:false, settingsLoaded:false,
+  settingsRaw:null, students:[], tests:[], studentsLoaded:false, settingsLoaded:false,
   route:"dashboard",
-  f:{q:"", cls:"", showLeft:false, pcls:"", minMonths:"1", psort:"amount", payq:"", payRange:"today"},
+  f:{q:"", cls:"", showLeft:false, pcls:"", minMonths:"1", psort:"amount", payq:"", payRange:"today", mtab:"exams", mcls:"", mexam:"FA1", tcls:""},
+  dirty:false,
   downloads:null
 };
 
@@ -361,6 +434,11 @@ function settings(){
   const st = Object.assign({}, DEFAULT_SETTINGS, r);
   st.templates = Object.assign({}, DEFAULT_SETTINGS.templates, r.templates || {});
   st.classFees = Object.assign({}, r.classFees || {});
+  st.subjects = Object.assign({}, r.subjects || {});
+  st.examMax = Object.assign({}, DEFAULT_SETTINGS.examMax, r.examMax || {});
+  st.monthRates = Object.assign({}, r.monthRates || {});
+  st.classes = Array.isArray(r.classes) ? r.classes.slice() : [];
+  st.defaultSubjects = Array.isArray(r.defaultSubjects) && r.defaultSubjects.length ? r.defaultSubjects.slice() : DEFAULT_SETTINGS.defaultSubjects.slice();
   st.startYear = +st.startYear || DEFAULT_START_YEAR;
   st.startMonth = +st.startMonth || 4;
   st.cycle = +st.cycle || 1;
@@ -376,6 +454,20 @@ function monthLabel(st, i, lang, withYear){
 function monthIndexOf(st, d){ return (d.getFullYear() - st.startYear)*12 + d.getMonth() - (st.startMonth - 1); }
 
 /* Core fee logic: what is billed so far this session, what is paid, what is left */
+/* Month (0–11 in the session) when a student's fees start: admission date, or an older "fees start from" month */
+function joinIndex(s, st){
+  let ym = s.joinMonth;
+  if(!ym && s.admissionDate && /^\d{4}-\d{2}/.test(s.admissionDate)) ym = s.admissionDate.slice(0, 7);
+  if(!ym || !/^\d{4}-\d{2}$/.test(ym)) return 0;
+  const [y, m] = ym.split("-").map(Number);
+  return Math.max(0, Math.min(12, (y - st.startYear)*12 + (m-1) - (st.startMonth-1)));
+}
+/* Share of the monthly fee charged in a session month: 1 full, 0.5 half (e.g. summer holidays), 0 no fee */
+function monthRate(st, i){ const m = monthAt(st, i).m + 1; const r = (st.monthRates || {})[m]; return r == null || r === "" ? 1 : Math.max(0, +r); }
+
+/* Core fee logic.
+   Payments marked for a month go to that month first; anything else (or extra) clears
+   previous dues, then other charges, then the oldest unpaid months. */
 function dues(s, st, asOf){
   asOf = asOf || new Date();
   /* A student who left is only charged up to the day they left */
@@ -387,32 +479,58 @@ function dues(s, st, asOf){
   else {
     const cs = Math.floor(idx / c) * c;
     end = Math.min(12, cs + c);
-    if(idx === cs && asOf.getDate() < st.dueDay && monthIndexOf(st, asOf) === idx) end = cs;
+    if(idx === cs && asOf.getDate() < st.dueDay) end = cs;
   }
-  let join = 0;
-  if(s.joinMonth && /^\d{4}-\d{2}$/.test(s.joinMonth)){
-    const [y,m] = s.joinMonth.split("-").map(Number);
-    join = Math.max(0, Math.min(12, (y - st.startYear)*12 + (m-1) - (st.startMonth-1)));
-  }
+  const join = joinIndex(s, st);
   const fee = feeOf(s, st);
+  const dueOf = i => Math.round(fee * monthRate(st, i));
   const key = sessionKey(st);
-  const pays = (s.payments || []).filter(p => p.session === key);
-  let paid = pays.reduce((a,p) => a + (+p.amount || 0), 0);
+  const pays = (s.payments || []).filter(p => p.session === key).slice().sort(byTime);
+  const paid = pays.reduce((a, p) => a + (+p.amount || 0), 0);
   let opening = +s.openingBalance || 0;
   const credit = opening < 0 ? -opening : 0;
   if(opening < 0) opening = 0;
   const other = Math.max(0, +s.otherDues || 0);
+  const paidM = new Array(12).fill(0), byM = Array.from({length: 12}, () => []);
+  const pool = [];
+  if(credit) pool.push({p: null, amt: credit});
+  pays.forEach(p => {
+    let amt = +p.amount || 0;
+    const m = p.month;
+    if(Number.isInteger(m) && m >= join && m < 12){
+      const use = Math.max(0, Math.min(amt, dueOf(m) - paidM[m]));
+      if(use > 0){ paidM[m] += use; byM[m].push(p); amt -= use; }
+    }
+    if(amt > 0) pool.push({p, amt});
+  });
+  const take = need => {
+    let got = 0; const ps = [];
+    while(need - got > 0 && pool.length){
+      const head = pool[0]; const use = Math.min(head.amt, need - got);
+      got += use; head.amt -= use;
+      if(head.p && !ps.includes(head.p)) ps.push(head.p);
+      if(head.amt <= 0) pool.shift();
+    }
+    return {got, ps};
+  };
+  const coverOpening = take(opening).got;
+  const coverOther = take(other).got;
   const months = []; for(let i = join; i < end; i++) months.push(i);
-  const total = opening + other + months.length * fee;
-  let rem = paid + credit;
-  const coverOpening = Math.min(rem, opening); rem -= coverOpening;
-  const coverOther = Math.min(rem, other); rem -= coverOther;
-  const monthStatus = months.map(i => { const cov = Math.min(rem, fee); rem -= cov; return {i, paid:cov, due:fee, full: cov >= fee}; });
-  const allMonths = []; for(let i = 0; i < 12; i++) allMonths.push(i);
+  months.forEach(i => {
+    const need = dueOf(i) - paidM[i];
+    if(need > 0){ const t = take(need); paidM[i] += t.got; t.ps.forEach(p => { if(!byM[i].includes(p)) byM[i].push(p); }); }
+  });
+  const leftover = pool.reduce((a, x) => a + x.amt, 0);
+  const monthStatus = months.map(i => ({i, paid: paidM[i], due: dueOf(i), full: paidM[i] >= dueOf(i)}));
+  const total = opening + other + months.reduce((a, i) => a + dueOf(i), 0);
+  const applied = coverOpening + coverOther + months.reduce((a, i) => a + Math.min(paidM[i], dueOf(i)), 0);
+  const futurePaid = paidM.reduce((a, v, i) => a + (i >= end || i < join ? v : 0), 0);
+  const allMonths = [];
+  for(let i = 0; i < 12; i++) allMonths.push({i, due: i >= join ? dueOf(i) : 0, paid: paidM[i], billed: i >= join && i < end, by: byM[i]});
   return {
-    total, paid, credit, pending: Math.max(0, total - paid - credit), advance: Math.max(0, paid + credit - total),
+    total, paid, credit, pending: Math.max(0, total - applied), advance: leftover + futurePaid,
     openingLeft: opening - coverOpening, otherLeft: other - coverOther,
-    monthStatus, unpaid: monthStatus.filter(m => !m.full), join, end, pays, fee
+    monthStatus, unpaid: monthStatus.filter(m => !m.full), join, end, pays, fee, allMonths, dueOf
   };
 }
 function monthsText(s, d, st, lang){
@@ -460,6 +578,10 @@ function receiptText(s, st, p, lang){
   });
 }
 function classLabel(s){ return s.section ? s.cls + "-" + s.section : (s.cls || ""); }
+function classTitle(c){ return /^\d+$/.test(String(c)) ? "Class " + c : String(c || ""); }
+function taughtClasses(st){ st = st || settings(); const list = st.classes.length ? st.classes.slice() : CLASS_ORDER.slice(); return list.sort((a,b) => classRank(a) - classRank(b)); }
+function subjectsFor(cls, st){ st = st || settings(); const v = st.subjects[String(cls)]; return Array.isArray(v) && v.length ? v : st.defaultSubjects; }
+function examLabel(k){ const e = EXAMS.find(x => x.k === k); return e ? e.l : k; }
 /* A student either follows their class fee from Settings, or has their own custom fee */
 function feeOf(s, st){
   if(s.feeMode === "class"){
@@ -517,8 +639,12 @@ function renderShell(){
   ["brandName","brandName2"].forEach(id => $("#"+id).textContent = st.schoolName || "School Fee Register");
   ["brandSub","brandSub2"].forEach(id => $("#"+id).textContent = "Fee register · Session " + sessionKey(st));
   const pc = S.studentsLoaded ? pendingCount() : 0;
-  $("#sideNav").innerHTML = ROUTES.map(r => `<a href="#${r.id}" ${S.route===r.id?'aria-current="page"':''}>${ICONS[r.icon]}<span>${r.label}</span>${r.id==="pending"&&pc?`<span class="badge num">${pc}</span>`:""}</a>`).join("");
-  $("#tabBar").innerHTML = ROUTES.map(r => `<a href="#${r.id}" ${S.route===r.id?'aria-current="page"':''}>${ICONS[r.icon]}<span>${r.short||r.label}</span>${r.id==="pending"&&pc?`<span class="dot num">${pc}</span>`:""}</a>`).join("");
+  const bc = S.studentsLoaded ? birthdaysOn(new Date()).length : 0;
+  const badge = (r, cls) => r.id === "pending" && pc ? `<span class="${cls} num">${pc}</span>` : r.id === "birthdays" && bc ? `<span class="${cls} num" style="background:var(--marigold-soft);color:var(--marigold)">${bc}</span>` : "";
+  $("#sideNav").innerHTML = ROUTES.map(r => `<a href="#${r.id}" ${S.route===r.id?'aria-current="page"':''}>${ICONS[r.icon]}<span>${r.label}</span>${badge(r, "badge")}</a>`).join("");
+  const moreActive = !ROUTES.find(r => r.id === S.route && r.tab);
+  $("#tabBar").innerHTML = ROUTES.filter(r => r.tab).map(r => `<a href="#${r.id}" ${S.route===r.id?'aria-current="page"':''}>${ICONS[r.icon]}<span>${r.short||r.label}</span>${r.id==="pending"&&pc?`<span class="dot num">${pc}</span>`:""}</a>`).join("")
+    + `<a href="#more" data-act="more" ${moreActive?'aria-current="page"':''}>${ICONS.more}<span>More</span>${bc?`<span class="dot num" style="background:var(--marigold)">${bc}</span>`:""}</a>`;
   $("#sideFoot").textContent = store ? (S.canWrite ? (S.mode === "local" ? (S.cloud ? "Saved online. Open it on any phone from Settings." : "Saved on this laptop. Open it on your phone from Settings.") : "Saved automatically. Works on any device you're signed in on.") : "View only") : "";
 }
 
@@ -588,6 +714,7 @@ function viewDashboard(){
     </div>
   </div>
   ${banners()}
+  ${(() => { const b = birthdaysOn(new Date()); return b.length ? `<a class="banner mar" href="#birthdays" style="text-decoration:none"><span>🎂 <b>Birthday${b.length>1?"s":""} today:</b> ${b.map(x => h(x.name) + " (" + h(classTitle(x.cls)) + ")").join(", ")}</span><span class="btn btn-sm">Birthday cards</span></a>` : ""; })()}
   <div class="tiles">
     <a class="card tile alert" href="#pending"><span class="lbl">Pending fees</span><span class="val">${money(pending)}</span><span class="sub">${families} ${families===1?"family":"families"} to remind</span></a>
     <div class="card tile ok"><span class="lbl">Collected this session</span><span class="val">${money(collected)}</span><span class="sub">${rate}% of fees due so far</span></div>
@@ -635,14 +762,15 @@ function viewStudents(){
   const q = f.q.trim().toLowerCase();
   let list = S.students.filter(s => f.showLeft ? s.active === false : s.active !== false);
   if(f.cls) list = list.filter(s => String(s.cls) === f.cls);
-  if(q) list = list.filter(s => [s.name, s.parentName, s.phone, s.cls].some(v => String(v||"").toLowerCase().includes(q)));
+  if(q) list = list.filter(s => [s.name, s.parentName, s.phone, s.cls, s.regNo, s.motherName].some(v => String(v||"").toLowerCase().includes(q)));
   list.sort((a,b) => classRank(a.cls) - classRank(b.cls) || String(a.section||"").localeCompare(String(b.section||"")) || a.name.localeCompare(b.name));
   const classes = allClasses();
   return `
   <div class="ph">
     <div><h1>Students</h1><p>${activeStudents().length} studying · tap a student to see their fees</p></div>
     <div class="ph-actions">
-      <button class="btn" data-act="import">${ICONS.upload}Import CSV</button>
+      <button class="btn" data-act="idcards">${ICONS.idcard}ID cards${f.cls ? " · " + h(classTitle(f.cls)) : ""}</button>
+      <button class="btn" data-act="import">${ICONS.upload}Import</button>
       <button class="btn btn-primary" data-act="add-student">${ICONS.plus}Add student</button>
     </div>
   </div>
@@ -664,7 +792,7 @@ function viewStudents(){
     ${list.length ? list.map(s => {
       const d = dues(s, st);
       return `<div class="row r-students click" data-act="open-student" data-id="${h(s.id)}">
-        <div class="who"><b>${h(s.name)}${s.sample?' <span class="chip mar">Sample</span>':""}</b><span><span class="m-only">Class ${h(classLabel(s))}${s.parentName?" · ":""}</span>${h(s.parentName||"")}${s.active===false&&s.leftOn?" · Left "+fmtDate(s.leftOn):""}</span></div>
+        <div class="who who-av"><span class="avatar" data-photo="${h(s.id)}">${h(initials(s.name))}</span><span class="who-t"><b>${h(s.name)}${s.sample?' <span class="chip mar">Sample</span>':""}</b><span><span class="m-only">Class ${h(classLabel(s))}${s.parentName?" · ":""}</span>${h(s.parentName||"")}${s.active===false&&s.leftOn?" · Left "+fmtDate(s.leftOn):""}</span></span></div>
         <span class="c-class">${h(classLabel(s))}</span>
         <div class="who c-parent"><b style="font-weight:500">${h(s.parentName||"—")}</b><span class="num">${h(s.phone||"No number")}</span></div>
         <span class="c-fee amt" style="font-weight:500">${money(feeOf(s,st))}${s.feeMode==="custom"?'<div class="small muted" style="font-weight:400">custom</div>':""}</span>
@@ -804,22 +932,27 @@ function viewPayments(){
 
 function viewSettings(){
   const st = settings(); const lang = st.lang;
-  const sample = S.students.find(s => s.active !== false) || {name:"Aarav Sharma", parentName:"Mr. Sharma", cls:"5", monthlyFee:1200, payments:[]};
+  const sample = S.students.find(s => s.active !== false) || {name:"Aarav Sharma", parentName:"Mr. Sharma", cls:"8", monthlyFee:1800, payments:[]};
   const cycles = [[1,"Monthly"],[3,"Quarterly (every 3 months)"],[6,"Half-yearly"],[12,"Yearly"]];
   const yrs = []; for(let y = DEFAULT_START_YEAR - 2; y <= DEFAULT_START_YEAR + 2; y++) yrs.push(y);
   const samples = S.students.filter(s => s.sample).length;
+  const taught = taughtClasses(st);
+  const rateOpts = [[1,"Full"],[0.5,"Half"],[0,"No fee"]];
+  const row = (title, sub, btns) => `<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><b>${title}</b><div class="small muted">${sub}</div></div><div class="actions">${btns}</div></div>`;
   return `
-  <div class="ph"><div><h1>Settings</h1><p>School details, fees and WhatsApp messages</p></div></div>
+  <div class="ph"><div><h1>Settings</h1><p>Institute details, classes, fees, pictures and WhatsApp messages</p></div></div>
   ${banners()}
   <div class="section-gap">
   ${localPhoneCard()}
   <form class="card" id="form-school">
-    <div class="card-h"><h2>School and session</h2></div>
+    <div class="card-h"><h2>Institute and session</h2></div>
     <div class="card-b fgrid">
-      <div class="field"><label for="s-name">School name</label><input class="input" id="s-name" name="schoolName" value="${h(st.schoolName)}" required></div>
-      <div class="field"><label for="s-phone">School phone (optional)</label><input class="input" id="s-phone" name="schoolPhone" value="${h(st.schoolPhone)}" inputmode="tel"><span class="hint">Use {phone} in messages to include it</span></div>
-      <div class="field full"><label for="s-addr">School address (printed on receipts)</label><input class="input" id="s-addr" name="schoolAddress" value="${h(st.schoolAddress||"")}" placeholder="Main Road, Town, District – PIN"></div>
-      <div class="field"><label for="s-sign">Receipt signed by (optional)</label><input class="input" id="s-sign" name="signatory" value="${h(st.signatory||"")}" placeholder="Principal / Accountant name"></div>
+      <div class="field"><label for="s-name">Institute name</label><input class="input" id="s-name" name="schoolName" value="${h(st.schoolName)}" required></div>
+      <div class="field"><label for="s-reg">Registration no. (optional)</label><input class="input" id="s-reg" name="regNo" value="${h(st.regNo||"")}" placeholder="1558"></div>
+      <div class="field full"><label for="s-addr">Address (printed on receipts and ID cards)</label><input class="input" id="s-addr" name="schoolAddress" value="${h(st.schoolAddress||"")}" placeholder="House no., Area, City – PIN"></div>
+      <div class="field"><label for="s-phone">Phone numbers</label><input class="input" id="s-phone" name="schoolPhone" value="${h(st.schoolPhone)}" inputmode="tel" placeholder="98XXXXXXXX, 93XXXXXXXX"><span class="hint">Use {phone} in messages to include it</span></div>
+      <div class="field"><label for="s-valid">ID cards valid until</label><input class="input" id="s-valid" name="idValidUntil" type="date" value="${h(st.idValidUntil||"")}"><span class="hint">Leave empty to use the end of the session</span></div>
+      <div class="field"><label for="s-sign">Receipt signed by (optional)</label><input class="input" id="s-sign" name="signatory" value="${h(st.signatory||"")}" placeholder="Director / Accountant name"></div>
       <div class="field"><label for="s-note">Note at the bottom of receipts (optional)</label><input class="input" id="s-note" name="receiptNote" value="${h(st.receiptNote||"")}" placeholder="Fees once paid are not refundable."></div>
       <div class="field"><label for="s-year">Session starts</label>
         <div style="display:flex;gap:8px">
@@ -831,13 +964,35 @@ function viewSettings(){
       <div class="field"><label for="s-cycle">Fees collected</label><select class="select" id="s-cycle" name="cycle">${cycles.map(([v,l]) => `<option value="${v}" ${st.cycle===v?"selected":""}>${l}</option>`).join("")}</select><span class="hint">Students' fees are still entered per month</span></div>
       <div class="field"><label for="s-due">Fee is due by day</label><input class="input" id="s-due" name="dueDay" type="number" min="1" max="28" value="${st.dueDay}"><span class="hint">Before this day, the new month isn't counted as pending</span></div>
     </div>
-    <div class="modal-f"><button class="btn btn-primary" type="submit">Save school details</button></div>
+    <div class="modal-f"><button class="btn btn-primary" type="submit">Save institute details</button></div>
+  </form>
+
+  <form class="card" id="form-classes">
+    <div class="card-h"><h2>Classes and subjects</h2><span class="small muted">Used in the student form, marks and ID cards</span></div>
+    <div class="card-b section-gap" style="gap:14px">
+      <div class="field"><label>Classes you teach</label>
+        <div class="chips" style="gap:8px">${CLASS_ORDER.map(c => `<label class="chk"><input type="checkbox" name="cls" value="${h(c)}" ${taught.includes(c)?"checked":""}> ${h(classTitle(c))}</label>`).join("")}</div>
+      </div>
+      <div class="field"><label>Subjects in each class</label><span class="hint">Separate with commas, e.g. Maths, Science, English</span>
+        <div class="subj-grid">${CLASS_ORDER.map(c => `<div class="subj-row" data-cls="${h(c)}" ${taught.includes(c)?"":"hidden"}><span><b>${h(classTitle(c))}</b></span><input class="input" name="subj-${h(c)}" value="${h(subjectsFor(c, st).join(", "))}" aria-label="Subjects for ${h(classTitle(c))}"></div>`).join("")}</div>
+      </div>
+      <div class="field"><label>Maximum marks for each exam (per subject)</label>
+        <div class="cfee">${EXAMS.map(e => `<div class="field"><label for="em-${e.k}">${h(e.l)}</label><input class="input num" id="em-${e.k}" name="em-${e.k}" type="number" min="1" step="1" value="${h(st.examMax[e.k])}"></div>`).join("")}</div>
+      </div>
+    </div>
+    <div class="modal-f"><button class="btn btn-primary" type="submit">Save classes and subjects</button></div>
   </form>
 
   <form class="card" id="form-fees">
-    <div class="card-h"><h2>Monthly fee by class</h2><span class="small muted">Students on "Same as class fee" follow these automatically</span></div>
-    <div class="card-b cfee">
-      ${CLASS_ORDER.map(c => `<div class="field"><label for="cf-${h(c)}">${/^\d+$/.test(c)?"Class "+c:c}</label><input class="input num" id="cf-${h(c)}" name="${h(c)}" type="number" min="0" step="1" inputmode="numeric" placeholder="₹" value="${st.classFees[c]!=null?h(st.classFees[c]):""}"></div>`).join("")}
+    <div class="card-h"><h2>Fees</h2><span class="small muted">Students on "Same as class fee" follow these automatically</span></div>
+    <div class="card-b section-gap" style="gap:14px">
+      <div class="field"><label>Monthly fee by class</label>
+        <div class="cfee">${taught.map(c => `<div class="field"><label for="cf-${h(c)}">${h(classTitle(c))}</label><input class="input num" id="cf-${h(c)}" name="${h(c)}" type="number" min="0" step="1" inputmode="numeric" placeholder="₹" value="${st.classFees[c]!=null?h(st.classFees[c]):""}"></div>`).join("")}</div>
+      </div>
+      <div class="field"><label>Fee charged each month</label><span class="hint">For example, set May and June to Half if you charge half fee in the summer holidays</span>
+        <div class="cfee">${Array.from({length:12}, (_, i) => { const m = monthAt(st, i).m + 1; const r = st.monthRates[m] == null ? 1 : +st.monthRates[m];
+          return `<div class="field"><label for="mr-${m}">${MN[m-1]}</label><select class="select" id="mr-${m}" name="mr-${m}">${rateOpts.map(([v,l]) => `<option value="${v}" ${r===v?"selected":""}>${l}</option>`).join("")}</select></div>`; }).join("")}</div>
+      </div>
     </div>
     <div class="modal-f">
       <button class="btn" type="button" data-act="apply-class-fees">Put every student on class fee…</button>
@@ -845,17 +1000,35 @@ function viewSettings(){
     </div>
   </form>
 
+  <div class="card">
+    <div class="card-h"><h2>Pictures</h2><span class="small muted">Printed on receipts and ID cards</span></div>
+    <div class="card-b pics">
+      ${[["logo","Logo","Top of receipts and ID cards", st.logoV], ["receipt-img","Picture at the bottom of receipts","For example your payment QR codes", st.receiptImgV]].map(([k, t, sub, v]) => `
+        <div class="pic">
+          <div class="pic-box" id="pic-${k}">${v ? `<div class="spinner"></div>` : `<span class="muted small">No picture</span>`}</div>
+          <div><b>${t}</b><div class="small muted">${sub}</div>
+            <div class="actions" style="justify-content:flex-start;margin-top:8px">
+              <button class="btn btn-sm" data-act="pic-upload" data-key="${k}">${ICONS.upload}${v ? "Change" : "Upload"}</button>
+              ${v ? `<button class="btn btn-sm btn-ghost" data-act="pic-remove" data-key="${k}">Remove</button>` : ""}
+            </div>
+          </div>
+        </div>`).join("")}
+    </div>
+  </div>
+
   <form class="card" id="form-msg">
     <div class="card-h"><h2>WhatsApp messages</h2>
       <div class="seg" role="group" aria-label="Default language"><button type="button" data-act="lang" data-lang="en" aria-pressed="${lang==="en"}">English</button><button type="button" data-act="lang" data-lang="hi" aria-pressed="${lang==="hi"}">हिंदी</button></div>
     </div>
     <div class="card-b section-gap" style="gap:14px">
-      <p class="small muted" style="margin:0">Tap a tag to add it: ${["parent","student","class","amount","months","school","phone"].map(t => `<code class="ph-tag" data-act="tag" data-tag="{${t}}">{${t}}</code>`).join(" ")} · Receipts can also use <code class="ph-tag" data-act="tag" data-tag="{paid}">{paid}</code> <code class="ph-tag" data-act="tag" data-tag="{date}">{date}</code> <code class="ph-tag" data-act="tag" data-tag="{receipt}">{receipt}</code></p>
+      <p class="small muted" style="margin:0">Tap a tag to add it: ${["parent","student","class","amount","months","school","phone"].map(t => `<code class="ph-tag" data-act="tag" data-tag="{${t}}">{${t}}</code>`).join(" ")} · Receipts can also use <code class="ph-tag" data-act="tag" data-tag="{paid}">{paid}</code> <code class="ph-tag" data-act="tag" data-tag="{date}">{date}</code> <code class="ph-tag" data-act="tag" data-tag="{receipt}">{receipt}</code> · Birthday wishes can use <code class="ph-tag" data-act="tag" data-tag="{age}">{age}</code></p>
       <div class="fgrid">
         <div class="field"><label for="t-en">Fee reminder (English)</label><textarea class="input" rows="5" id="t-en" name="en" data-tpl>${h(st.templates.en)}</textarea></div>
         <div class="field"><label for="t-hi">Fee reminder (Hindi)</label><textarea class="input" rows="5" id="t-hi" name="hi" data-tpl>${h(st.templates.hi)}</textarea></div>
         <div class="field"><label for="t-ren">Payment receipt (English)</label><textarea class="input" rows="4" id="t-ren" name="receipt_en" data-tpl>${h(st.templates.receipt_en)}</textarea></div>
         <div class="field"><label for="t-rhi">Payment receipt (Hindi)</label><textarea class="input" rows="4" id="t-rhi" name="receipt_hi" data-tpl>${h(st.templates.receipt_hi)}</textarea></div>
+        <div class="field"><label for="t-ben">Birthday wish (English)</label><textarea class="input" rows="3" id="t-ben" name="birthday_en" data-tpl>${h(st.templates.birthday_en)}</textarea></div>
+        <div class="field"><label for="t-bhi">Birthday wish (Hindi)</label><textarea class="input" rows="3" id="t-bhi" name="birthday_hi" data-tpl>${h(st.templates.birthday_hi)}</textarea></div>
       </div>
       <div class="field"><label>Preview, using ${h(sample.name)}</label><div class="preview" id="tpl-preview">${h(reminderText(sample, st, lang))}</div></div>
     </div>
@@ -863,23 +1036,186 @@ function viewSettings(){
   </form>
 
   <div class="card">
-    <div class="card-h"><h2>New session and backup</h2></div>
-    <div class="card-b section-gap" style="gap:12px">
-      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-        <div><b>Start session ${st.startYear+1}-${pad2((st.startYear+2)%100)}</b><div class="small muted">Carries each student's unpaid fees forward as previous dues, and can move everyone up one class.</div></div>
-        <button class="btn" data-act="new-session">Start new session…</button>
-      </div>
-      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-        <div><b>Export students and fees</b><div class="small muted">A CSV file that opens in Excel. Good as a monthly backup.</div></div>
-        <button class="btn" data-act="export">${ICONS.download}Export CSV</button>
-      </div>
-      ${samples ? `<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-        <div><b>Sample students</b><div class="small muted">${samples} example students were added to show how the register works.</div></div>
-        <button class="btn btn-danger" data-act="clear-samples">Remove sample students</button>
-      </div>` : ""}
+    <div class="card-h"><h2>Backup and new session</h2></div>
+    <div class="card-b section-gap" style="gap:14px">
+      ${row("Full backup", "One file with every student, payment, mark, test, photo and setting. Keep a copy every month.",
+        `<button class="btn" data-act="backup">${ICONS.download}Download full backup</button><button class="btn" data-act="restore">${ICONS.upload}Restore from backup</button>`)}
+      ${row("Export to Excel", "Students, fees and payments as a CSV file that opens in Excel.", `<button class="btn" data-act="export">${ICONS.download}Export CSV</button>`)}
+      ${row(`Start session ${st.startYear+1}-${pad2((st.startYear+2)%100)}`, "Carries each student's unpaid fees forward as previous dues, and can move everyone up one class.", `<button class="btn" data-act="new-session">Start new session…</button>`)}
+      ${samples ? row("Sample students", `${samples} example students were added to show how the register works.`, `<button class="btn btn-danger" data-act="clear-samples">Remove sample students</button>`) : ""}
     </div>
   </div>
   </div>`;
+}
+async function hydrateSettingsPics(){
+  const st = settings();
+  for(const [k, fn] of [["logo", logoData], ["receipt-img", receiptImageData]]){
+    const box = document.getElementById("pic-" + k); if(!box) continue;
+    const v = k === "logo" ? st.logoV : st.receiptImgV; if(!v) continue;
+    const data = await fn(st);
+    if(box.isConnected) box.innerHTML = data ? `<img alt="" src="${data}">` : `<span class="muted small">Couldn't load</span>`;
+  }
+}
+
+/* ---------- marks ---------- */
+function classesWithStudents(){ const st = settings(); const have = new Set(activeStudents().map(s => String(s.cls))); const t = taughtClasses(st).filter(c => have.has(c)); return t.length ? t : allClasses(); }
+function viewMarks(){
+  const st = settings(); const f = S.f;
+  const classes = classesWithStudents();
+  if(!f.mcls || !classes.includes(f.mcls)) f.mcls = classes[0] || "";
+  const tabs = `<div class="seg" role="group" aria-label="Marks type">${[["exams","Exams"],["tests","Weekly tests"]].map(([k,l]) => `<button type="button" data-act="mtab" data-tab="${k}" aria-pressed="${f.mtab===k}">${l}</button>`).join("")}</div>`;
+  if(!activeStudents().length) return `<div class="ph"><div><h1>Marks</h1></div></div>${banners()}<div class="card"><div class="empty"><h3>No students yet</h3><p>Add students first.</p></div></div>`;
+  return f.mtab === "tests" ? viewTests(st, classes, tabs) : viewExams(st, classes, tabs);
+}
+function markCell(v){ return v === undefined || v === null ? "" : String(v); }
+function viewExams(st, classes, tabs){
+  const f = S.f; const exam = f.mexam; const max = +st.examMax[exam] || 0;
+  const subs = subjectsFor(f.mcls, st);
+  const list = activeStudents().filter(s => String(s.cls) === f.mcls).sort((a,b) => a.name.localeCompare(b.name));
+  const avg = subs.map(sb => { const vals = list.map(s => (marksOf(s, st)[exam] || {})[sb]).filter(v => v !== undefined && v !== "" && v !== "AB").map(Number); return vals.length ? Math.round(vals.reduce((a,b)=>a+b,0) / vals.length * 10) / 10 : null; });
+  return `
+  <div class="ph"><div><h1>Marks</h1><p>Session ${h(sessionKey(st))} · type marks, then Save. Type <b>AB</b> for absent.</p></div><div class="ph-actions">${tabs}</div></div>
+  ${banners()}
+  <div class="toolbar" id="marks-filters">
+    <select class="select" id="m-cls" data-filter="mcls" aria-label="Class">${classes.map(c => `<option value="${h(c)}" ${f.mcls===c?"selected":""}>${h(classTitle(c))}</option>`).join("")}</select>
+    <select class="select" id="m-exam" data-filter="mexam" aria-label="Exam">${EXAMS.map(e => `<option value="${e.k}" ${exam===e.k?"selected":""}>${h(e.l)}</option>`).join("")}</select>
+    <span class="small muted">Out of <b class="num">${max}</b> per subject · <a href="#settings">change</a></span>
+  </div>
+  <div class="card">
+    <div class="tablewrap" style="border:none">
+    <table class="mtable entry" id="marks-grid" data-exam="${h(exam)}" data-max="${max}">
+      <thead><tr><th style="text-align:left">Student</th>${subs.map(sb => `<th>${h(sb)}</th>`).join("")}<th>Total</th><th>%</th><th></th></tr></thead>
+      <tbody>
+      ${list.map((s, ri) => { const r = examResult(s, st, exam); return `<tr data-sid="${h(s.id)}">
+        <th><span class="who-av"><span class="avatar" data-photo="${h(s.id)}">${h(initials(s.name))}</span><span class="who-t"><b>${h(s.name)}</b></span></span></th>
+        ${subs.map((sb, ci) => `<td><input class="mk num" inputmode="decimal" autocomplete="off" data-sub="${h(sb)}" data-r="${ri}" data-c="${ci}" value="${h(markCell(r.mk[sb]))}" aria-label="${h(s.name)} ${h(sb)}"></td>`).join("")}
+        <td class="num rt">${r.entered ? r.got + "/" + r.outOf : "—"}</td><td class="num rp">${r.pct != null ? r.pct + "%" : "—"}</td>
+        <td>${r.entered && phoneOk(s.phone) ? `<a class="btn btn-ghost btn-sm" style="color:var(--wa)" title="Send these marks on WhatsApp" aria-label="Send ${h(s.name)}'s marks on WhatsApp" href="${h(waLink(s.phone, marksText(s, st, exam, st.lang)))}" target="_blank" rel="noopener">${ICONS.wa}</a>` : ""}</td>
+      </tr>`; }).join("") || `<tr><td colspan="${subs.length+4}" class="muted" style="padding:24px">No students in ${h(classTitle(f.mcls))}.</td></tr>`}
+      ${list.length ? `<tr class="tot"><th style="text-align:left">Class average</th>${avg.map(a => `<td class="num">${a == null ? "—" : a}</td>`).join("")}<td></td><td></td><td></td></tr>` : ""}
+      </tbody>
+    </table>
+    </div>
+    <div class="modal-f sticky-save">
+      <span class="small muted" id="mk-status" style="margin-right:auto">${S.dirty ? "Unsaved changes" : "All saved"}</span>
+      <button class="btn" data-act="mk-discard" ${S.dirty ? "" : "hidden"}>Discard</button>
+      <button class="btn btn-primary" data-act="mk-save" ${S.dirty ? "" : "disabled"}>Save marks</button>
+    </div>
+  </div>`;
+}
+function viewTests(st, classes, tabs){
+  const f = S.f; const key = sessionKey(st);
+  let list = S.tests.filter(t => t.session === key);
+  if(f.tcls) list = list.filter(t => String(t.cls) === f.tcls);
+  list.sort((a,b) => b.date.localeCompare(a.date) || String(a.cls).localeCompare(String(b.cls)));
+  return `
+  <div class="ph"><div><h1>Weekly tests</h1><p>${list.length} ${list.length===1?"test":"tests"} this session</p></div><div class="ph-actions">${tabs}<button class="btn btn-primary" data-act="test-new">${ICONS.plus}New test</button></div></div>
+  ${banners()}
+  <div class="toolbar">
+    <select class="select" id="t-cls" data-filter="tcls" aria-label="Class"><option value="">All classes</option>${classes.map(c => `<option value="${h(c)}" ${f.tcls===c?"selected":""}>${h(classTitle(c))}</option>`).join("")}</select>
+  </div>
+  <div class="card">
+    <div class="row r-tests row-head"><span>Date</span><span>Test</span><span class="right">Marks entered</span><span class="right">Average</span></div>
+    <div class="rows">
+    ${list.length ? list.map(t => {
+      const studs = activeStudents().filter(s => String(s.cls) === String(t.cls));
+      const vals = Object.values(t.marks || {}).filter(v => v !== "AB" && v !== "" && v != null).map(Number);
+      const avg = vals.length && t.max ? Math.round(vals.reduce((a,b)=>a+b,0) / vals.length / t.max * 100) : null;
+      return `<div class="row r-tests click" data-act="test-open" data-tid="${h(t.id)}">
+        <span class="small muted">${fmtDate(t.date)}</span>
+        <div class="who"><b>${h(t.subject)}${t.topic ? " · " + h(t.topic) : ""}</b><span>${h(classTitle(t.cls))} · out of ${h(t.max)}</span></div>
+        <span class="right num">${Object.keys(t.marks || {}).length}/${studs.length}</span>
+        <span class="right num">${avg == null ? "—" : `<span class="chip ${avg>=75?"good":avg>=50?"mar":"bad"}">${avg}%</span>`}</span>
+      </div>`; }).join("") : `<div class="empty"><h3>No weekly tests yet</h3><p>Tap <b>New test</b> after a test to enter everyone's marks.</p></div>`}
+    </div>
+  </div>`;
+}
+function testModal(tid){
+  const st = settings(); const key = sessionKey(st);
+  const t = tid ? S.tests.find(x => x.id === tid) : null; const isNew = !t;
+  const classes = classesWithStudents();
+  const cur = t ? Object.assign({}, t) : {date: ymd(new Date()), cls: S.f.tcls || classes[0] || "", subject: "", topic: "", max: 25, marks: {}};
+  const drawGrid = (cls, marks) => {
+    const list = activeStudents().filter(s => String(s.cls) === String(cls)).sort((a,b) => a.name.localeCompare(b.name));
+    return list.length ? list.map((s, i) => `<div class="tm-row"><span class="who-av"><span class="avatar" data-photo="${h(s.id)}">${h(initials(s.name))}</span><span class="who-t"><b>${h(s.name)}</b></span></span><input class="input mk num" inputmode="decimal" autocomplete="off" data-sid="${h(s.id)}" data-r="${i}" data-c="0" value="${h(markCell((marks||{})[s.id]))}" aria-label="${h(s.name)} marks"></div>`).join("") : `<p class="muted">No students in ${h(classTitle(cls))}.</p>`;
+  };
+  openModal(`${modalHead(isNew ? "New weekly test" : "Weekly test")}
+  <form id="test-form">
+    <div class="modal-b">
+      <div class="fgrid">
+        <div class="field"><label for="tf-date">Date</label><input class="input" id="tf-date" name="date" type="date" required value="${h(cur.date)}"></div>
+        <div class="field"><label for="tf-cls">Class</label><select class="select" id="tf-cls" name="cls" required>${classes.map(c => `<option value="${h(c)}" ${String(cur.cls)===c?"selected":""}>${h(classTitle(c))}</option>`).join("")}</select></div>
+        <div class="field"><label for="tf-sub">Subject</label><select class="select" id="tf-sub" name="subject" required></select></div>
+        <div class="field"><label for="tf-max">Out of</label><input class="input num" id="tf-max" name="max" type="number" min="1" step="1" required value="${h(cur.max)}"></div>
+        <div class="field full"><label for="tf-topic">Topic (optional)</label><input class="input" id="tf-topic" name="topic" value="${h(cur.topic)}" placeholder="Chapter 3 – Quadratic equations"></div>
+      </div>
+      <div><div class="small muted" style="margin-bottom:6px">Marks · type <b>AB</b> for absent, leave empty if not taken</div><div class="tm-grid" id="tf-grid">${drawGrid(cur.cls, cur.marks)}</div></div>
+      <p class="small" id="tf-err" style="color:var(--bad);margin:0" hidden></p>
+    </div>
+    <div class="modal-f">
+      ${!isNew ? `<button type="button" class="btn btn-danger" id="tf-del" style="margin-right:auto">Delete test</button>` : ""}
+      <button type="button" class="btn" data-act="close">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save test</button>
+    </div>
+  </form>`, {onMount: r => {
+    const clsSel = r.querySelector("#tf-cls"), subSel = r.querySelector("#tf-sub"), grid = r.querySelector("#tf-grid");
+    const fillSubs = () => { const subs = subjectsFor(clsSel.value, st); subSel.innerHTML = subs.map(x => `<option ${x===cur.subject?"selected":""}>${h(x)}</option>`).join(""); };
+    fillSubs(); hydratePhotos(grid);
+    clsSel.addEventListener("change", () => { fillSubs(); grid.innerHTML = drawGrid(clsSel.value, {}); hydratePhotos(grid); });
+    const del = r.querySelector("#tf-del");
+    if(del) del.addEventListener("click", () => confirmModal("Delete this test?", `${h(t.subject)} on ${fmtDate(t.date)} and its marks will be removed.`, "Delete test", true, async () => { if(await guardedWrite(() => store.deleteDoc("tests", t.id), "Test deleted")) closeModal(); }));
+    r.querySelector("#test-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const v = Object.fromEntries(new FormData(e.target).entries());
+      const max = Math.max(1, Math.round(+v.max || 0)); const err = r.querySelector("#tf-err");
+      const marks = {}; let bad = 0;
+      grid.querySelectorAll("input.mk").forEach(inp => { const m = parseMark(inp.value, max); inp.classList.toggle("bad", m === false); if(m === false) bad++; else if(m !== "") marks[inp.dataset.sid] = m; });
+      if(bad){ err.textContent = bad + (bad === 1 ? " mark is" : " marks are") + " not a number between 0 and " + max + " (or AB)."; err.hidden = false; return; }
+      const doc = {date: v.date, cls: v.cls, subject: v.subject, topic: (v.topic || "").trim(), max, session: key, marks};
+      const btn = r.querySelector("button[type=submit]"); btn.disabled = true;
+      if(await guardedWrite(() => store.setDoc("tests", t ? t.id : rid(), doc), "Test saved")) closeModal(); else btn.disabled = false;
+    });
+  }});
+}
+/* "" = empty, false = invalid, "AB" = absent, number otherwise */
+function parseMark(v, max){
+  const t = String(v || "").trim(); if(t === "") return "";
+  if(/^(ab|a|absent)$/i.test(t)) return "AB";
+  const n = +t; if(!isFinite(n) || n < 0 || (max && n > max)) return false;
+  return Math.round(n * 100) / 100;
+}
+function updateMarkRow(tr){
+  const grid = $("#marks-grid"); if(!grid || !tr) return;
+  const max = +grid.dataset.max; let got = 0, entered = 0; const n = tr.querySelectorAll("input.mk").length;
+  tr.querySelectorAll("input.mk").forEach(inp => { const m = parseMark(inp.value, max); inp.classList.toggle("bad", m === false); if(m === "AB") entered++; else if(m !== "" && m !== false){ got += m; entered++; } });
+  tr.querySelector(".rt").textContent = entered ? got + "/" + (max * n) : "—";
+  tr.querySelector(".rp").textContent = entered ? (Math.round(got / (max * n) * 1000) / 10) + "%" : "—";
+}
+function setDirty(v){
+  S.dirty = v;
+  const st = $("#mk-status"), sv = document.querySelector("[data-act=mk-save]"), dc = document.querySelector("[data-act=mk-discard]");
+  if(st) st.textContent = v ? "Unsaved changes" : "All saved";
+  if(sv) sv.disabled = !v; if(dc) dc.hidden = !v;
+}
+async function saveExamMarks(btn){
+  const grid = $("#marks-grid"); if(!grid) return;
+  const st = settings(); const key = sessionKey(st); const exam = grid.dataset.exam; const max = +grid.dataset.max;
+  const changes = [];
+  let bad = 0;
+  grid.querySelectorAll("tr[data-sid]").forEach(tr => {
+    const s = S.students.find(x => x.id === tr.dataset.sid); if(!s) return;
+    const old = (marksOf(s, st)[exam]) || {}; const next = {}; let changed = false;
+    tr.querySelectorAll("input.mk").forEach(inp => { const m = parseMark(inp.value, max); if(m === false){ bad++; return; } if(m !== "") next[inp.dataset.sub] = m; if(markCell(old[inp.dataset.sub]) !== markCell(m === "" ? undefined : m)) changed = true; });
+    if(changed) changes.push({s, next});
+  });
+  if(bad){ toast(bad + (bad === 1 ? " mark is" : " marks are") + " not between 0 and " + max + ". Fix the red boxes."); return; }
+  btn.disabled = true; let done = 0;
+  for(const {s, next} of changes){
+    const all = JSON.parse(JSON.stringify(s.marks || {})); all[key] = all[key] || {}; all[key][exam] = next;
+    if(!(await guardedWrite(() => store.updateStudent(s.id, {marks: all})))){ btn.disabled = false; return; }
+    done++;
+  }
+  setDirty(false); toast(done ? "Marks saved for " + done + (done === 1 ? " student" : " students") : "No changes to save"); render(true);
 }
 
 /* ---------- modals ---------- */
@@ -908,120 +1244,241 @@ function confirmModal(title, body, okLabel, danger, onOk){
 function studentForm(s){
   const st = settings(); const isNew = !s; s = s || {};
   const mode = isNew ? "class" : (s.feeMode === "class" ? "class" : "custom");
-  const classes = [...new Set([...CLASS_ORDER, ...allClasses()])];
-  openModal(`${modalHead(isNew ? "Add student" : "Edit student")}
+  const classes = [...new Set([...taughtClasses(st), ...(s.cls ? [String(s.cls)] : [])])].sort((a,b) => classRank(a) - classRank(b));
+  const nextReg = () => { const y = st.startYear; const nums = S.students.map(x => String(x.regNo || "")).filter(r => r.startsWith(y + "-")).map(r => +r.split("-")[1] || 0); return y + "-" + ((nums.length ? Math.max(...nums) : 0) + 1); };
+  const inp = (id, name, label, val, extra) => `<div class="field ${extra && extra.full ? "full" : ""}"><label for="${id}">${label}</label><input class="input ${extra && extra.num ? "num" : ""}" id="${id}" name="${name}" value="${h(val)}" ${extra && extra.attrs || ""}>${extra && extra.hint ? `<span class="hint">${extra.hint}</span>` : ""}</div>`;
+  let photoData = undefined; /* undefined = unchanged, null = remove, string = new */
+  openModal(`${modalHead(isNew ? "Add student" : "Edit " + (s.name || "student"))}
   <form id="student-form">
     <div class="modal-b">
+      <div class="sf-top">
+        <div class="photo-edit">
+          <div class="avatar xl" id="sf-photo" ${s.photoV ? `data-photo="${h(s.id)}"` : ""}>${h(initials(s.name))}</div>
+          <div class="actions" style="justify-content:center">
+            <button type="button" class="btn btn-sm" id="sf-photo-btn">${ICONS.camera}${s.photoV ? "Change photo" : "Add photo"}</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="sf-photo-rm" ${s.photoV ? "" : "hidden"}>Remove</button>
+          </div>
+        </div>
+        <div class="fgrid" style="flex:1">
+          <div class="field full"><label for="sf-name">Student name <span class="req">*</span></label><input class="input" id="sf-name" name="name" required value="${h(s.name)}" autofocus></div>
+          <div class="field"><label for="sf-cls">Class <span class="req">*</span></label><select class="select" id="sf-cls" name="cls" required><option value="">Choose class</option>${classes.map(c => `<option value="${h(c)}" ${String(s.cls)===c?"selected":""}>${h(classTitle(c))}</option>`).join("")}</select></div>
+          <div class="field"><label for="sf-sec">Section / batch</label><input class="input" id="sf-sec" name="section" value="${h(s.section)}" placeholder="A"></div>
+          ${inp("sf-reg", "regNo", "Registration no.", s.regNo || (isNew ? nextReg() : ""), {})}
+          <div class="field"><label for="sf-adm">Date of admission</label><input class="input" id="sf-adm" name="admissionDate" type="date" value="${h(s.admissionDate || (isNew ? ymd(new Date()) : ""))}"><span class="hint">Fees are counted from this month</span></div>
+        </div>
+      </div>
+
+      <h3 class="fsec">Personal</h3>
       <div class="fgrid">
-        <div class="field full"><label for="sf-name">Student name <span class="req">*</span></label><input class="input" id="sf-name" name="name" required value="${h(s.name)}" autofocus></div>
-        <div class="field"><label for="sf-cls">Class <span class="req">*</span></label><select class="select" id="sf-cls" name="cls" required><option value="">Choose class</option>${classes.map(c => `<option value="${h(c)}" ${String(s.cls)===c?"selected":""}>${/^\d+$/.test(c)?"Class "+c:h(c)}</option>`).join("")}</select></div>
-        <div class="field"><label for="sf-sec">Section</label><input class="input" id="sf-sec" name="section" value="${h(s.section)}" placeholder="A"></div>
+        <div class="field"><label for="sf-dob">Date of birth</label><input class="input" id="sf-dob" name="dob" type="date" value="${h(s.dob)}"></div>
+        <div class="field"><label for="sf-gender">Gender</label><select class="select" id="sf-gender" name="gender"><option value=""></option>${["Male","Female","Other"].map(g => `<option ${s.gender===g?"selected":""}>${g}</option>`).join("")}</select></div>
+        <div class="field"><label for="sf-blood">Blood group</label><select class="select" id="sf-blood" name="bloodGroup"><option value=""></option>${BLOOD_GROUPS.map(b => `<option ${s.bloodGroup===b?"selected":""}>${b}</option>`).join("")}</select></div>
+        ${inp("sf-school", "schoolName", "School", s.schoolName, {attrs: 'placeholder="School the student attends"'})}
+        <div class="field"><label for="sf-modeS">Mode of study</label><select class="select" id="sf-modeS" name="studyMode">${["Classroom","Online"].map(m => `<option ${(s.studyMode||"Classroom")===m?"selected":""}>${m}</option>`).join("")}</select></div>
+        ${inp("sf-email", "email", "Email", s.email, {attrs: 'type="email" inputmode="email"'})}
+      </div>
+
+      <h3 class="fsec">Family and contact</h3>
+      <div class="fgrid">
+        ${inp("sf-parent", "parentName", "Father's name", s.parentName, {})}
+        ${inp("sf-mother", "motherName", "Mother's name", s.motherName, {})}
+        ${inp("sf-occ", "occupation", "Parent's occupation", s.occupation, {})}
+        ${inp("sf-pmob", "parentMobile", "Parent's mobile", s.parentMobile, {num: true, attrs: 'inputmode="tel"'})}
+        ${inp("sf-phone", "phone", "Parent's WhatsApp number", s.phone, {num: true, attrs: 'inputmode="tel" placeholder="98765 43210"', hint: "Fee reminders and receipts go here"})}
+        ${inp("sf-smob", "studentMobile", "Student's mobile", s.studentMobile, {num: true, attrs: 'inputmode="tel"'})}
+        ${inp("sf-swa", "studentWhatsapp", "Student's WhatsApp", s.studentWhatsapp, {num: true, attrs: 'inputmode="tel"', hint: "Birthday wishes go here if given"})}
+        ${inp("sf-addr", "address", "Address", s.address, {full: true})}
+      </div>
+
+      <h3 class="fsec">Fees</h3>
+      <div class="fgrid">
         <fieldset class="field full feebox">
           <legend>Monthly fee <span class="req">*</span></legend>
           <label class="radio"><input type="radio" name="feeMode" value="class" ${mode==="class"?"checked":""}> <span><b>Same as class fee</b> <span class="muted" id="sf-clsfee"></span><br><span class="hint">Changes automatically when you change the class fee in Settings</span></span></label>
-          <label class="radio"><input type="radio" name="feeMode" value="custom" ${mode==="custom"?"checked":""}> <span><b>Custom fee for this student</b><br><span class="hint">For discounts, siblings, scholarships or transport</span></span></label>
+          <label class="radio"><input type="radio" name="feeMode" value="custom" ${mode==="custom"?"checked":""}> <span><b>Custom fee for this student</b><br><span class="hint">For discounts, siblings or scholarships</span></span></label>
           <div id="sf-feewrap" ${mode==="custom"?"":"hidden"}><input class="input num" id="sf-fee" name="monthlyFee" type="number" min="0" step="1" value="${s.monthlyFee!=null?h(s.monthlyFee):""}" inputmode="numeric" placeholder="₹ per month" aria-label="Custom monthly fee in rupees"></div>
         </fieldset>
-        <div class="field"><label for="sf-parent">Parent's name</label><input class="input" id="sf-parent" name="parentName" value="${h(s.parentName)}" placeholder="Mr. Sharma"></div>
-        <div class="field"><label for="sf-phone">Parent's WhatsApp number</label><input class="input num" id="sf-phone" name="phone" value="${h(s.phone)}" inputmode="tel" placeholder="98765 43210"><span class="hint">10-digit Indian numbers work as is</span></div>
-        <div class="field"><label for="sf-join">Fees start from</label><input class="input" id="sf-join" name="joinMonth" type="month" value="${h(s.joinMonth || (isNew ? "" : ""))}"><span class="hint">Leave empty if fees run for the whole session</span></div>
         <div class="field"><label for="sf-open">Previous dues (₹)</label><input class="input num" id="sf-open" name="openingBalance" type="number" step="1" value="${s.openingBalance?h(s.openingBalance):""}" inputmode="numeric"><span class="hint">Unpaid from last session</span></div>
         <div class="field"><label for="sf-other">Other charges (₹)</label><input class="input num" id="sf-other" name="otherDues" type="number" min="0" step="1" value="${s.otherDues?h(s.otherDues):""}" inputmode="numeric"></div>
-        <div class="field"><label for="sf-otherl">Other charges are for</label><input class="input" id="sf-otherl" name="otherLabel" value="${h(s.otherLabel)}" placeholder="Admission fee, exam fee…"></div>
-        <div class="field full"><label for="sf-notes">Notes</label><input class="input" id="sf-notes" name="notes" value="${h(s.notes)}" placeholder="Sibling discount, etc."></div>
+        <div class="field"><label for="sf-otherl">Other charges are for</label><input class="input" id="sf-otherl" name="otherLabel" value="${h(s.otherLabel)}" placeholder="Admission fee, books…"></div>
+        ${inp("sf-notes", "notes", "Notes / remark", s.notes || s.remark, {attrs: 'placeholder="Sibling discount, etc."'})}
       </div>
       <p class="small" id="sf-err" style="color:var(--bad);margin:0" hidden></p>
     </div>
     <div class="modal-f">
-      ${!isNew ? `<button type="button" class="btn btn-danger" data-act="${s.active===false?"rejoin":"leave"}" data-id="${h(s.id)}" style="margin-right:auto">${s.active===false?"Mark as studying":"Mark as left school"}</button>` : ""}
+      ${!isNew ? `<button type="button" class="btn btn-danger" data-act="${s.active===false?"rejoin":"leave"}" data-id="${h(s.id)}" style="margin-right:auto">${s.active===false?"Mark as studying":"Student left"}</button>` : ""}
       <button type="button" class="btn" data-act="close">Cancel</button>
       <button type="submit" class="btn btn-primary">${isNew ? "Add student" : "Save changes"}</button>
     </div>
-  </form>`, {onMount: r => {
+  </form>`, {wide: true, onMount: r => {
+    hydratePhotos(r);
     const clsSel = r.querySelector("#sf-cls"), fee = r.querySelector("#sf-fee"), wrap = r.querySelector("#sf-feewrap"), lbl = r.querySelector("#sf-clsfee");
     const sync = () => {
       const v = st.classFees[clsSel.value]; const has = v != null && v !== "";
-      lbl.textContent = clsSel.value ? (has ? "(" + money(v) + " for class " + clsSel.value + ")" : "(no fee set for this class yet — set it in Settings)") : "";
+      lbl.textContent = clsSel.value ? (has ? "(" + money(v) + " for " + classTitle(clsSel.value) + ")" : "(no fee set for this class yet — set it in Settings)") : "";
       const custom = r.querySelector("input[name=feeMode]:checked").value === "custom";
       wrap.hidden = !custom; fee.required = custom;
       if(custom && !fee.value && has) fee.value = v;
     };
     clsSel.addEventListener("change", sync);
     r.querySelectorAll("input[name=feeMode]").forEach(x => x.addEventListener("change", sync)); sync();
+    const ph = r.querySelector("#sf-photo"), rm = r.querySelector("#sf-photo-rm");
+    r.querySelector("#sf-photo-btn").addEventListener("click", async () => {
+      const f = await pickImageFile(); if(!f) return;
+      try { photoData = await fileToPhoto(f); ph.style.backgroundImage = `url("${photoData}")`; ph.classList.add("has-photo"); ph.textContent = ""; rm.hidden = false; }
+      catch(x){ toast(x.message || "Couldn't read that picture."); }
+    });
+    rm.addEventListener("click", () => { photoData = null; ph.style.backgroundImage = ""; ph.classList.remove("has-photo"); ph.textContent = initials(r.querySelector("#sf-name").value); rm.hidden = true; });
     r.querySelector("#student-form").addEventListener("submit", async e => {
       e.preventDefault();
       const fd = new FormData(e.target); const v = Object.fromEntries(fd.entries());
       const err = r.querySelector("#sf-err");
       const clsFee = st.classFees[v.cls];
-      if(v.feeMode === "class" && (clsFee == null || clsFee === "")){ err.textContent = "Class " + v.cls + " has no fee set yet. Set it in Settings, or choose a custom fee."; err.hidden = false; return; }
+      if(v.feeMode === "class" && (clsFee == null || clsFee === "")){ err.textContent = classTitle(v.cls) + " has no fee set yet. Set it in Settings, or choose a custom fee."; err.hidden = false; return; }
       if(v.phone && !phoneOk(v.phone)){ err.textContent = "That WhatsApp number looks too short. Use the 10-digit mobile number."; err.hidden = false; return; }
+      const t = k => String(v[k] || "").trim();
       const doc = {
-        name: v.name.trim(), cls: v.cls, section: v.section.trim(),
-        feeMode: v.feeMode, monthlyFee: v.feeMode === "class" ? Math.round(+clsFee || 0) : Math.max(0, Math.round(+v.monthlyFee || 0)), parentName: v.parentName.trim(), phone: v.phone.trim(),
-        joinMonth: v.joinMonth || "", openingBalance: Math.round(+v.openingBalance || 0), otherDues: Math.max(0, Math.round(+v.otherDues || 0)),
-        otherLabel: v.otherLabel.trim(), notes: v.notes.trim()
+        name: t("name"), cls: v.cls, section: t("section"), regNo: t("regNo"), admissionDate: v.admissionDate || "",
+        dob: v.dob || "", gender: v.gender || "", bloodGroup: v.bloodGroup || "", schoolName: t("schoolName"), studyMode: v.studyMode || "", email: t("email"),
+        parentName: t("parentName"), motherName: t("motherName"), occupation: t("occupation"), parentMobile: t("parentMobile"), phone: t("phone"),
+        studentMobile: t("studentMobile"), studentWhatsapp: t("studentWhatsapp"), address: t("address"),
+        feeMode: v.feeMode, monthlyFee: v.feeMode === "class" ? Math.round(+clsFee || 0) : Math.max(0, Math.round(+v.monthlyFee || 0)),
+        openingBalance: Math.round(+v.openingBalance || 0), otherDues: Math.max(0, Math.round(+v.otherDues || 0)),
+        otherLabel: t("otherLabel"), notes: t("notes")
       };
+      if(doc.admissionDate) doc.joinMonth = "";
       const btn = r.querySelector("button[type=submit]"); btn.disabled = true;
+      const id = isNew ? rid() : s.id;
+      if(photoData === null) doc.photoV = 0;
+      else if(typeof photoData === "string") doc.photoV = Date.now();
       let ok;
-      if(isNew){
-        const id = rid();
-        ok = await guardedWrite(() => store.setStudent(id, Object.assign(doc, {active:true, payments:[], createdAt:new Date().toISOString()})), doc.name + " added");
-      } else {
-        ok = await guardedWrite(() => store.updateStudent(s.id, doc), "Saved");
+      if(isNew) ok = await guardedWrite(() => store.setStudent(id, Object.assign(doc, {active:true, payments:[], createdAt:new Date().toISOString()})), doc.name + " added");
+      else ok = await guardedWrite(() => store.updateStudent(id, doc), "Saved");
+      if(ok && photoData !== undefined){
+        const pok = photoData === null ? await guardedWrite(() => store.deleteBlob(photoKey(id))) : await guardedWrite(() => store.putBlob(photoKey(id), photoData));
+        if(!pok) toast("Saved, but the photo couldn't be uploaded. Try again.");
       }
       if(ok) closeModal(); else btn.disabled = false;
     });
   }});
 }
 
-function studentDetail(id){
+function ageOn(dob, date){
+  if(!dob || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) return null;
+  const [y, m, d] = dob.split("-").map(Number); const t = date || new Date();
+  let a = t.getFullYear() - y; if(t.getMonth() + 1 < m || (t.getMonth() + 1 === m && t.getDate() < d)) a--;
+  return a;
+}
+function marksOf(s, st){ st = st || settings(); return ((s.marks || {})[sessionKey(st)]) || {}; }
+function examResult(s, st, exam){
+  const subs = subjectsFor(s.cls, st); const mk = marksOf(s, st)[exam] || {}; const max = +st.examMax[exam] || 0;
+  let got = 0, entered = 0, absent = 0;
+  subs.forEach(sb => { const v = mk[sb]; if(v === "AB"){ entered++; absent++; } else if(v !== undefined && v !== "" && v !== null){ got += +v; entered++; } });
+  return {subs, mk, max, got, entered, absent, outOf: max * subs.length, pct: entered && max ? Math.round(got / (max * subs.length) * 1000) / 10 : null};
+}
+function studentTests(s, st){
+  const key = sessionKey(st || settings());
+  return S.tests.filter(t => t.session === key && t.marks && Object.prototype.hasOwnProperty.call(t.marks, s.id)).sort((a,b) => b.date.localeCompare(a.date));
+}
+function studentDetail(id, tab){
   const s = S.students.find(x => x.id === id); if(!s) return;
   const st = settings(); const d = dues(s, st); const lang = st.lang === "hi" ? "hi" : "en";
-  const paidIdx = {}; d.monthStatus.forEach(m => paidIdx[m.i] = m);
-  const cells = []; for(let i = 0; i < 12; i++){
+  tab = tab || "fees";
+  const cells = d.allMonths.map(m => {
     let cls = "", t = "";
-    if(i < d.join){ cls = ""; t = "Not joined"; }
-    else if(paidIdx[i]){ const m = paidIdx[i]; cls = m.full ? "paid" : (m.paid > 0 ? "part" : "unpaid"); t = m.full ? "Paid" : (m.paid > 0 ? money(m.due - m.paid)+" left" : "Pending"); }
-    else { t = "Not due yet"; }
-    cells.push(`<div class="mcell ${cls}" title="${h(t)}">${monthLabel(st,i,"en",false)}<div style="font-weight:500;font-size:10.5px">${h(t)}</div></div>`);
-  }
+    if(m.i < d.join){ t = "Not joined"; }
+    else if(m.due === 0){ cls = "paid"; t = "No fee"; }
+    else if(m.billed){ cls = m.paid >= m.due ? "paid" : (m.paid > 0 ? "part" : "unpaid"); t = m.paid >= m.due ? "Paid" : (m.paid > 0 ? money(m.due - m.paid) + " left" : "Pending"); }
+    else if(m.paid > 0){ cls = "paid"; t = "Paid ahead"; }
+    else t = "Not due yet";
+    return `<div class="mcell ${cls}" title="${h(t)}">${monthLabel(st, m.i, "en", false)}<div style="font-weight:500;font-size:10.5px">${h(t)}</div></div>`;
+  });
   const pays = (s.payments||[]).slice().sort((a,b) => (b.date+(b.at||"")).localeCompare(a.date+(a.at||"")));
+  const age = ageOn(s.dob);
+  const info = [
+    ["Registration no.", s.regNo], ["Date of admission", s.admissionDate ? fmtDate(s.admissionDate) : ""],
+    ["Date of birth", s.dob ? fmtDate(s.dob) + (age != null ? " (" + age + " yrs)" : "") : ""], ["Gender", s.gender], ["Blood group", s.bloodGroup],
+    ["School", s.schoolName], ["Mode of study", s.studyMode],
+    ["Father's name", s.parentName], ["Mother's name", s.motherName], ["Occupation", s.occupation],
+    ["Parent's mobile", s.parentMobile], ["Parent's WhatsApp", s.phone], ["Student's mobile", s.studentMobile], ["Student's WhatsApp", s.studentWhatsapp],
+    ["Email", s.email], ["Address", s.address], ["Notes", s.notes || s.remark]
+  ].filter(x => x[1]);
+  const prev = s.prevMarks && Object.keys(s.prevMarks).length ? Object.entries(s.prevMarks).map(([k,v]) => h(k) + " " + h(v)).join(", ") : "";
+  const tests = studentTests(s, st);
+  const examRows = subjectsFor(s.cls, st).map(sb => `<tr><th>${h(sb)}</th>${EXAMS.map(e => { const v = (marksOf(s, st)[e.k] || {})[sb]; return `<td class="num">${v === undefined || v === "" ? '<span class="muted">—</span>' : h(v)}</td>`; }).join("")}</tr>`).join("");
+  const totRow = `<tr class="tot"><th>Total</th>${EXAMS.map(e => { const r = examResult(s, st, e.k); return `<td class="num">${r.entered ? r.got + "/" + r.outOf + `<div class="small muted">${r.pct}%</div>` : '<span class="muted">—</span>'}</td>`; }).join("")}</tr>`;
   openModal(`${modalHead(s.name)}
   <div class="modal-b">
-    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
-      <dl class="dl">
-        <dt>Class</dt><dd>${h(classLabel(s))}</dd>
-        <dt>Parent</dt><dd>${h(s.parentName||"—")}</dd>
-        <dt>WhatsApp</dt><dd class="num">${h(s.phone||"Not added")}</dd>
-        <dt>Monthly fee</dt><dd>${money(feeOf(s,st))} <span class="small muted">${s.feeMode==="custom"?"custom for this student":"class "+h(s.cls)+" fee"}</span></dd>
-        ${s.notes?`<dt>Notes</dt><dd>${h(s.notes)}</dd>`:""}
-        ${s.active===false?`<dt>Status</dt><dd><span class="chip">Left school${s.leftOn?" on "+fmtDate(s.leftOn):""}</span>${s.leftReason?" "+h(s.leftReason):""}</dd>`:""}
-      </dl>
-      <div style="text-align:right">
-        <div class="small muted">${d.pending>0?"Pending now":"Balance"}</div>
-        <div style="font-family:var(--font-display);font-size:30px;font-weight:700;color:${d.pending>0?"var(--bad)":"var(--good)"}" class="num">${d.pending>0?money(d.pending):(d.advance>0?money(d.advance)+" ahead":"Paid up")}</div>
+    <div class="sd-head">
+      <div class="avatar lg" data-photo="${h(s.id)}">${h(initials(s.name))}</div>
+      <div style="flex:1;min-width:0">
+        <div class="small muted">${h(classTitle(s.cls))}${s.section ? " · " + h(s.section) : ""}${s.regNo ? " · Reg. " + h(s.regNo) : ""}</div>
+        <div style="font-size:14px">${h(s.parentName || "")}${s.phone ? ` · <span class="num">${h(s.phone)}</span>` : ""}</div>
+        ${s.active===false?`<div style="margin-top:4px"><span class="chip">Left school${s.leftOn?" on "+fmtDate(s.leftOn):""}</span> ${h(s.leftReason||"")}</div>`:""}
         ${s.lastReminded?`<div class="small" style="color:var(--wa)">Reminded ${ago(s.lastReminded)}</div>`:""}
       </div>
+      <div style="text-align:right">
+        <div class="small muted">${d.pending>0?"Pending now":"Balance"}</div>
+        <div style="font-family:var(--font-display);font-size:28px;font-weight:700;color:${d.pending>0?"var(--bad)":"var(--good)"}" class="num">${d.pending>0?money(d.pending):(d.advance>0?money(d.advance)+" ahead":"Paid up")}</div>
+      </div>
     </div>
-    <div><div class="small muted" style="margin-bottom:6px">Session ${h(sessionKey(st))}</div><div class="month-grid">${cells.join("")}</div></div>
-    <div>
-      ${(+s.openingBalance||0)!==0?`<div class="sumline"><span>Previous dues</span><span class="num">${money(s.openingBalance)}</span></div>`:""}
-      ${(+s.otherDues||0)>0?`<div class="sumline"><span>${h(s.otherLabel||"Other charges")}</span><span class="num">${money(s.otherDues)}</span></div>`:""}
-      <div class="sumline"><span>Fees due so far (${d.monthStatus.length} ${d.monthStatus.length===1?"month":"months"} × ${money(d.fee)})</span><span class="num">${money(d.monthStatus.length*d.fee)}</span></div>
-      <div class="sumline"><span>Paid this session</span><span class="num" style="color:var(--good)">− ${money(d.paid)}</span></div>
-      <div class="sumline total"><span>${d.advance>0?"Paid in advance":"Pending"}</span><span class="num">${money(d.pending || d.advance)}</span></div>
+    <div class="seg sd-tabs" role="tablist">
+      ${[["fees","Fees"],["marks","Marks"],["info","Details"]].map(([k,l]) => `<button type="button" role="tab" data-tab="${k}" aria-pressed="${tab===k}">${l}</button>`).join("")}
     </div>
-    <div>
-      <div class="small muted" style="margin-bottom:4px">Payments</div>
-      ${pays.length ? pays.map(p => `<div class="sumline"><span>${fmtDate(p.date)} · ${h(p.mode||"Cash")}${p.note?" · "+h(p.note):""} <span class="muted small">${h(p.receipt||"")}</span>${p.session!==sessionKey(st)?' <span class="chip">'+h(p.session)+'</span>':""}</span><span style="display:flex;gap:6px;align-items:center"><b class="num">${money(p.amount)}</b><button class="btn btn-sm" data-act="receipt" data-id="${h(s.id)}" data-pid="${h(p.id)}" title="View, download or send the receipt">${ICONS.receipt}Receipt</button><button class="btn btn-ghost btn-sm" data-act="del-pay" data-id="${h(s.id)}" data-pid="${h(p.id)}" aria-label="Delete this payment" title="Delete this payment">${ICONS.x}</button></span></div>`).join("") : `<p class="muted small" style="margin:0">No payments recorded yet.</p>`}
+    <div class="sd-pane" data-pane="fees" ${tab==="fees"?"":"hidden"}>
+      <div class="small muted" style="margin-bottom:6px">Session ${h(sessionKey(st))} · ${money(d.fee)} a month${s.feeMode==="custom"?" (custom)":" (class fee)"}</div>
+      <div class="month-grid">${cells.join("")}</div>
+      <div style="margin-top:12px">
+        ${(+s.openingBalance||0)!==0?`<div class="sumline"><span>Previous dues</span><span class="num">${money(s.openingBalance)}</span></div>`:""}
+        ${(+s.otherDues||0)>0?`<div class="sumline"><span>${h(s.otherLabel||"Other charges")}</span><span class="num">${money(s.otherDues)}</span></div>`:""}
+        <div class="sumline"><span>Fees due so far (${d.monthStatus.length} ${d.monthStatus.length===1?"month":"months"})</span><span class="num">${money(d.monthStatus.reduce((a,m)=>a+m.due,0))}</span></div>
+        <div class="sumline"><span>Paid this session</span><span class="num" style="color:var(--good)">− ${money(d.paid)}</span></div>
+        <div class="sumline total"><span>${d.advance>0&&!d.pending?"Paid in advance":"Pending"}</span><span class="num">${money(d.pending || d.advance)}</span></div>
+      </div>
+      <div style="margin-top:12px">
+        <div class="small muted" style="margin-bottom:4px">Payments</div>
+        ${pays.length ? pays.map(p => `<div class="sumline"><span>${fmtDate(p.date)} · ${h(p.mode||"Cash")}${Number.isInteger(p.month)?" · for "+monthLabel(st,p.month,"en"):""}${p.note?" · "+h(p.note):""} <span class="muted small">${h(p.receipt||"")}</span>${p.session!==sessionKey(st)?' <span class="chip">'+h(p.session)+'</span>':""}</span><span style="display:flex;gap:6px;align-items:center"><b class="num">${money(p.amount)}</b><button class="btn btn-sm" data-act="receipt" data-id="${h(s.id)}" data-pid="${h(p.id)}" title="View, download or send the receipt">${ICONS.receipt}Receipt</button><button class="btn btn-ghost btn-sm" data-act="del-pay" data-id="${h(s.id)}" data-pid="${h(p.id)}" aria-label="Delete this payment" title="Delete this payment">${ICONS.x}</button></span></div>`).join("") : `<p class="muted small" style="margin:0">No payments recorded yet.</p>`}
+      </div>
+    </div>
+    <div class="sd-pane" data-pane="marks" ${tab==="marks"?"":"hidden"}>
+      <div class="tablewrap"><table class="mtable"><thead><tr><th>Subject</th>${EXAMS.map(e => `<th>${h(e.l)}<div class="small muted">/${h(st.examMax[e.k])}</div></th>`).join("")}</tr></thead><tbody>${examRows}${totRow}</tbody></table></div>
+      ${prev ? `<p class="small muted" style="margin:8px 0 0">Marks at admission: ${prev}</p>` : ""}
+      <div class="small muted" style="margin:14px 0 4px">Weekly tests</div>
+      ${tests.length ? tests.map(t => { const v = t.marks[s.id]; return `<div class="sumline"><span>${fmtDate(t.date)} · ${h(t.subject)}${t.topic?" · "+h(t.topic):""}</span><b class="num">${v==="AB"?"Absent":h(v)+"/"+h(t.max)}</b></div>`; }).join("") : `<p class="muted small" style="margin:0">No weekly tests yet.</p>`}
+      <div class="actions" style="justify-content:flex-start;margin-top:12px">
+        ${phoneOk(s.phone) ? `<a class="btn btn-sm btn-wa" href="${h(waLink(s.phone, marksText(s, st, null, lang)))}" target="_blank" rel="noopener">${ICONS.wa}Send marks to parent</a>` : ""}
+        <a class="btn btn-sm" href="#marks" data-act="close">Enter marks</a>
+      </div>
+    </div>
+    <div class="sd-pane" data-pane="info" ${tab==="info"?"":"hidden"}>
+      <dl class="dl two">${info.map(([k,v]) => `<dt>${h(k)}</dt><dd>${h(v)}</dd>`).join("") || "<dd class='muted'>No details yet.</dd>"}${prev ? `<dt>Marks at admission</dt><dd>${prev}</dd>` : ""}</dl>
     </div>
   </div>
   <div class="modal-f">
-    <button class="btn" data-act="edit-student" data-id="${h(s.id)}">Edit details</button>
-    <button class="btn btn-danger" data-act="${s.active===false?"rejoin":"leave"}" data-id="${h(s.id)}" style="margin-right:auto">${s.active===false?"Mark as studying again":"Student left school"}</button>
-    ${d.pending>0 && phoneOk(s.phone) ? `<a class="btn btn-wa" href="${h(waLink(s.phone, reminderText(s, st, lang)))}" target="_blank" rel="noopener" data-act="reminded" data-id="${h(s.id)}">${ICONS.wa}Send reminder</a>` : ""}
+    <button class="btn" data-act="edit-student" data-id="${h(s.id)}">Edit</button>
+    <button class="btn" data-act="idcard" data-id="${h(s.id)}">${ICONS.idcard}ID card</button>
+    <button class="btn btn-danger" data-act="${s.active===false?"rejoin":"leave"}" data-id="${h(s.id)}" style="margin-right:auto">${s.active===false?"Mark as studying again":"Student left"}</button>
+    ${d.pending>0 && phoneOk(s.phone) ? `<a class="btn btn-wa" href="${h(waLink(s.phone, reminderText(s, st, lang)))}" target="_blank" rel="noopener" data-act="reminded" data-id="${h(s.id)}">${ICONS.wa}Reminder</a>` : ""}
     <button class="btn btn-primary" data-act="pay" data-id="${h(s.id)}">${ICONS.rupee}Record payment</button>
-  </div>`);
+  </div>`, {wide: true, onMount: r => {
+    hydratePhotos(r);
+    r.querySelectorAll(".sd-tabs [data-tab]").forEach(b => b.addEventListener("click", () => {
+      r.querySelectorAll(".sd-tabs [data-tab]").forEach(x => x.setAttribute("aria-pressed", x === b));
+      r.querySelectorAll(".sd-pane").forEach(p => p.hidden = p.dataset.pane !== b.dataset.tab);
+    }));
+  }});
+}
+/* WhatsApp text with a student's marks: one exam, or everything entered this session */
+function marksText(s, st, exam, lang){
+  const hi = lang === "hi";
+  const lines = [];
+  (exam ? [exam] : EXAMS.map(e => e.k)).forEach(k => {
+    const r = examResult(s, st, k); if(!r.entered) return;
+    lines.push(examLabel(k) + ": " + r.subs.map(sb => sb + " " + (r.mk[sb] === "AB" ? (hi ? "अनुपस्थित" : "Absent") : (r.mk[sb] ?? "–") + "/" + r.max)).join(", ") + " — " + (hi ? "कुल " : "Total ") + r.got + "/" + r.outOf + " (" + r.pct + "%)");
+  });
+  const parent = s.parentName || (hi ? "अभिभावक" : "Parent");
+  if(!lines.length) return (hi ? `आदरणीय ${parent} जी, ${s.name} के अंक अभी दर्ज नहीं हुए हैं। – ${st.schoolName}` : `Dear ${parent}, ${s.name}'s marks haven't been entered yet. – ${st.schoolName}`);
+  return (hi ? `आदरणीय ${parent} जी, ${s.name} (${classTitle(s.cls)}) के अंक:\n` : `Dear ${parent}, here are ${s.name}'s marks (${classTitle(s.cls)}):\n`) + lines.join("\n") + `\n– ${st.schoolName}`;
 }
 
 function payPicker(){
@@ -1047,7 +1504,10 @@ function payForm(id){
   const s = S.students.find(x => x.id === id); if(!s) return;
   const st = settings(); const d = dues(s, st);
   const mf = feeOf(s, st);
-  const suggest = d.pending > 0 ? d.pending : mf * st.cycle;
+  const fu = d.allMonths.find(m => m.i >= d.join && m.due > 0 && m.paid < m.due);
+  const firstUnpaid = fu ? fu.i : null;
+  const fuLeft = fu ? fu.due - fu.paid : 0;
+  const suggest = fuLeft > 0 ? fuLeft : (d.pending > 0 ? d.pending : mf * st.cycle);
   openModal(`${modalHead("Payment from " + s.name)}
   <form id="pay-form">
     <div class="modal-b">
@@ -1061,19 +1521,22 @@ function payForm(id){
           </div>
         </div>
         <div class="field"><label for="pf-date">Date</label><input class="input" id="pf-date" name="date" type="date" required value="${ymd(new Date())}"></div>
-        <div class="field"><label for="pf-mode">Paid by</label><select class="select" id="pf-mode" name="mode">${["Cash","UPI","Cheque","Bank transfer"].map(m => `<option>${m}</option>`).join("")}</select></div>
+        <div class="field"><label for="pf-mode">Paid by</label><select class="select" id="pf-mode" name="mode">${["Cash","Online","UPI","Cheque","Bank transfer"].map(m => `<option>${m}</option>`).join("")}</select></div>
+        <div class="field"><label for="pf-month">For month</label><select class="select" id="pf-month" name="month"><option value="">Oldest dues first</option>${d.allMonths.filter(m => m.i >= d.join).map(m => `<option value="${m.i}" ${firstUnpaid === m.i ? "selected" : ""}>${monthLabel(st, m.i, "en")}${m.due ? " · " + (m.paid >= m.due ? "paid" : m.paid > 0 ? money(m.due - m.paid) + " left" : money(m.due) + " due") : " · no fee"}</option>`).join("")}</select><span class="hint">Like the month columns in your register</span></div>
         <div class="field"><label for="pf-note">Note</label><input class="input" id="pf-note" name="note" placeholder="Cheque no., UPI ref…"></div>
       </div>
     </div>
     <div class="modal-f"><button type="button" class="btn" data-act="close">Cancel</button><button type="submit" class="btn btn-primary">Save payment</button></div>
   </form>`, {onMount: r => {
     r.querySelectorAll("[data-amt]").forEach(b => b.addEventListener("click", () => { r.querySelector("#pf-amt").value = b.dataset.amt; }));
+    const msel = r.querySelector("#pf-month");
+    msel.addEventListener("change", () => { if(msel.value === "") return; const m = d.allMonths[+msel.value]; const left = Math.max(0, m.due - m.paid); if(left) r.querySelector("#pf-amt").value = left; });
     r.querySelector("#pay-form").addEventListener("submit", async e => {
       e.preventDefault();
       const v = Object.fromEntries(new FormData(e.target).entries());
       const amount = Math.round(+v.amount || 0); if(amount <= 0) return;
       const now = new Date();
-      const p = { id: rid(), amount, date: v.date, mode: v.mode, note: v.note.trim(), session: sessionKey(st), at: now.toISOString(),
+      const p = { id: rid(), amount, date: v.date, mode: v.mode, note: v.note.trim(), session: sessionKey(st), at: now.toISOString(), month: v.month === "" ? null : +v.month,
         receipt: "R" + v.date.replace(/-/g,"").slice(2) + "-" + Math.random().toString(36).slice(2,6).toUpperCase() };
       const btn = r.querySelector("button[type=submit]"); btn.disabled = true;
       const cur = S.students.find(x => x.id === id);
@@ -1169,6 +1632,68 @@ function leaveModal(id){
   }});
 }
 
+/* ---------- pictures: photos, logo, receipt image ---------- */
+const BLOB_CACHE = new Map();
+async function getBlobCached(key, ver){
+  if(!store || !ver) return null;
+  const ck = key + "@" + ver;
+  if(BLOB_CACHE.has(ck)) return BLOB_CACHE.get(ck);
+  const pr = store.getBlob(key).catch(() => null);
+  BLOB_CACHE.set(ck, pr);
+  const v = await pr; if(!v) BLOB_CACHE.delete(ck);
+  return v;
+}
+function photoKey(id){ return "photo-" + id; }
+function studentPhoto(s){ return s && s.photoV ? getBlobCached(photoKey(s.id), s.photoV) : Promise.resolve(null); }
+function logoData(st){ st = st || settings(); return getBlobCached("logo", st.logoV); }
+function receiptImageData(st){ st = st || settings(); return getBlobCached("receipt-img", st.receiptImgV); }
+function loadImg(src){
+  return new Promise((res, rej) => { if(!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+}
+function fileToImg(file){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file); const im = new Image();
+    im.onload = () => { res(im); setTimeout(() => URL.revokeObjectURL(url), 1000); };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("That file isn't a picture this browser can open.")); };
+    im.src = url;
+  });
+}
+/* Student photo: centre-cropped to passport shape (4:5), 360×450 */
+async function fileToPhoto(file){
+  const im = await fileToImg(file);
+  const W = 360, H = 450, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+  const r = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+  const w = im.naturalWidth * r, h = im.naturalHeight * r;
+  g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+  return c.toDataURL("image/jpeg", 0.86);
+}
+/* Logo / receipt picture: keep shape, shrink to fit, white background */
+async function fileToPicture(file, maxW, maxH){
+  const im = await fileToImg(file);
+  const r = Math.min(1, maxW / im.naturalWidth, maxH / im.naturalHeight);
+  const W = Math.round(im.naturalWidth * r), H = Math.round(im.naturalHeight * r);
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.drawImage(im, 0, 0, W, H);
+  return c.toDataURL("image/jpeg", 0.88);
+}
+function pickImageFile(){
+  return new Promise(res => {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+    inp.addEventListener("change", () => res(inp.files && inp.files[0] || null), {once: true});
+    inp.click();
+  });
+}
+function initials(name){ return String(name || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase() || "?"; }
+/* Fill <img data-photo="studentId"> placeholders after render */
+function hydratePhotos(root){
+  (root || document).querySelectorAll("[data-photo]").forEach(async el => {
+    const s = S.students.find(x => x.id === el.dataset.photo); if(!s || !s.photoV) return;
+    const data = await studentPhoto(s);
+    if(data && el.isConnected){ el.style.backgroundImage = `url("${data}")`; el.classList.add("has-photo"); el.textContent = ""; }
+  });
+}
+
 /* ---------- receipts (PDF) ---------- */
 function byTime(a,b){ return (a.date + (a.at||"")).localeCompare(b.date + (b.at||"")); }
 function paymentsUpTo(s, p, include){
@@ -1230,113 +1755,162 @@ function receiptFonts(){
     .map(f => document.fonts && document.fonts.load ? document.fonts.load(f, "Aa अ ₹").catch(() => null) : null)).catch(() => null);
   return fontsReady;
 }
+function shortDate(str){ if(!str) return ""; const [y,m,d] = str.split("-").map(Number); return d + " " + MN[m-1] + " " + String(y).slice(2); }
+/* Draw an image to fit inside a box, centred */
+function drawFit(g, im, x, y, w, h){
+  const r = Math.min(w / im.naturalWidth, h / im.naturalHeight);
+  const dw = im.naturalWidth * r, dh = im.naturalHeight * r;
+  g.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  return {dw, dh};
+}
 async function drawReceipt(s, p, st){
   await receiptFonts();
+  const [logo, qr] = await Promise.all([logoData(st).then(loadImg), receiptImageData(st).then(loadImg)]);
   const c = document.createElement("canvas"); c.width = RW; c.height = RH; const g = c.getContext("2d");
-  const INK = "#15203A", MUT = "#5A6477", LINE = "#D5DBE5", ACC = "#1E4EA6", SOFT = "#EEF2F9", GOOD = "#1D7448", BAD = "#B13A2E";
-  const M = 84, IW = RW - 2*M;
+  const INK = "#15203A", MUT = "#5A6477", LINE = "#D5DBE5", ACC = "#1E4EA6", SOFT = "#EEF2F9", GOOD = "#1D7448", BAD = "#B13A2E", HI = "#E7F4EC";
+  const M = 70, IW = RW - 2*M;
   const info = receiptInfo(s, p, st);
+  const cur = p.session === sessionKey(st);
+  const d = cur ? dues(Object.assign({}, s, {payments: paymentsUpTo(s, p, true)}), st, dateOf(p.date)) : null;
+  const dFull = cur ? dues(Object.assign({}, s, {payments: paymentsUpTo(s, p, true)}), st, new Date(st.startYear + 1, st.startMonth - 1, 0)) : null;
   g.fillStyle = "#fff"; g.fillRect(0, 0, RW, RH);
-  g.fillStyle = ACC; g.fillRect(0, 0, RW, 18);
-  /* Header */
-  let y = 128, sz = 58; g.font = RF(700, sz);
-  const school = st.schoolName || "School";
-  while(g.measureText(school).width > IW && sz > 30){ sz -= 2; g.font = RF(700, sz); }
-  g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = INK; g.fillText(school, RW/2, y);
-  g.font = RF(400, 26); g.fillStyle = MUT; y += 48;
-  const sub = [st.schoolAddress, st.schoolPhone ? "Phone " + st.schoolPhone : ""].filter(Boolean).join("   ·   ");
-  if(sub){ wrapLines(g, sub, IW).slice(0, 2).forEach(l => { g.fillText(l, RW/2, y); y += 36; }); } else y += 4;
-  y += 10; g.fillStyle = LINE; g.fillRect(M, y, IW, 2); y += 72;
+  g.fillStyle = ACC; g.fillRect(0, 0, RW, 14);
+  /* Header: logo + name */
+  let y = 40;
+  const hasLogo = !!logo; const tx = hasLogo ? M + 175 : M; const tw = hasLogo ? IW - 175 : IW;
+  if(logo) drawFit(g, logo, M, y, 150, 150);
+  g.textAlign = hasLogo ? "left" : "center"; const cx = hasLogo ? tx : RW/2;
+  let sz = 54; g.font = RF(700, sz); const school = (st.schoolName || "Institute").toUpperCase();
+  while(g.measureText(school).width > tw && sz > 28){ sz -= 2; g.font = RF(700, sz); }
+  g.fillStyle = ACC; g.textBaseline = "alphabetic"; g.fillText(school, cx, y + 58);
+  let hy = y + 96;
+  if(st.regNo){ g.font = RF(600, 25); g.fillStyle = INK; g.fillText("Reg. No. " + st.regNo, cx, hy); hy += 36; }
+  g.font = RF(400, 23); g.fillStyle = MUT;
+  const sub = [st.schoolAddress, st.schoolPhone ? "Ph. " + st.schoolPhone : ""].filter(Boolean).join("  ·  ");
+  if(sub) wrapLines(g, sub, tw).slice(0, 2).forEach(l => { g.fillText(l, cx, hy); hy += 31; });
+  y = Math.max(y + 158, hy) + 8;
+  g.fillStyle = LINE; g.fillRect(M, y, IW, 2); y += 56;
   /* Title row */
-  g.textAlign = "left"; g.font = RF(700, 36); g.fillStyle = ACC; g.fillText("FEE RECEIPT", M, y);
-  g.textAlign = "right"; g.font = RF(400, 23); g.fillStyle = MUT; g.fillText("Receipt no.", RW - M, y - 38);
-  g.font = RF(700, 30); g.fillStyle = INK; g.fillText(p.receipt || "", RW - M, y);
-  y += 46; g.textAlign = "left"; g.font = RF(400, 25); g.fillStyle = MUT; g.fillText("Session " + p.session, M, y);
-  g.textAlign = "right"; g.fillText("Date: " + fmtDate(p.date), RW - M, y); y += 38;
-  /* Student box */
-  const bh = 236; rrect(g, M, y, IW, bh, 18); g.fillStyle = SOFT; g.fill();
-  const colW = IW/2 - 48;
-  const fld = [["Student", s.name], ["Class", classLabel(s)], ["Parent / guardian", s.parentName || "—"], ["Monthly fee", "₹" + plain(feeOf(s, st))]];
+  g.textAlign = "left"; g.font = RF(700, 34); g.fillStyle = INK; g.fillText("FEE RECEIPT", M, y);
+  g.font = RF(400, 23); g.fillStyle = MUT; g.fillText("Session " + p.session, M + 262, y);
+  g.textAlign = "right"; g.font = RF(700, 27); g.fillStyle = INK; g.fillText("No. " + (p.receipt || ""), RW - M, y - 4);
+  g.font = RF(400, 22); g.fillStyle = MUT; g.fillText("Date: " + fmtDate(p.date), RW - M, y + 28);
+  y += 50;
+  /* Student box: 3 columns × 2 rows */
+  const bh = 172; rrect(g, M, y, IW, bh, 16); g.fillStyle = SOFT; g.fill();
+  const colW = IW / 3;
+  const fld = [["Student", s.name], ["Father's name", s.parentName || "—"], ["Class", classLabel(s)],
+               ["Reg. no.", s.regNo || "—"], ["Date of admission", s.admissionDate ? fmtDate(s.admissionDate) : "—"], ["Monthly fee", "₹" + plain(feeOf(s, st))]];
   fld.forEach((f, i) => {
-    const x = M + 36 + (i % 2) * (IW/2), yy = y + 62 + Math.floor(i/2) * 104;
-    g.textAlign = "left"; g.font = RF(400, 22); g.fillStyle = MUT; g.fillText(f[0], x, yy);
-    g.font = RF(700, 31); g.fillStyle = INK; g.fillText(fitText(g, f[1], colW), x, yy + 44);
+    const x = M + 26 + (i % 3) * colW, yy = y + 46 + Math.floor(i / 3) * 80;
+    g.textAlign = "left"; g.font = RF(400, 20); g.fillStyle = MUT; g.fillText(f[0], x, yy);
+    g.font = RF(700, 27); g.fillStyle = INK; g.fillText(fitText(g, f[1], colW - 34), x, yy + 34);
   });
-  y += bh + 48;
-  /* Table */
-  g.fillStyle = SOFT; g.fillRect(M, y, IW, 62);
-  g.font = RF(700, 23); g.fillStyle = MUT; g.textAlign = "left"; g.fillText("DESCRIPTION", M + 24, y + 40);
-  g.textAlign = "right"; g.fillText("AMOUNT", RW - M - 24, y + 40); y += 62;
-  g.textAlign = "left"; g.font = RF(700, 29); g.fillStyle = INK; g.fillText("School fee", M + 24, y + 52);
-  g.textAlign = "right"; g.font = RF(700, 31); g.fillText("₹" + plain(p.amount), RW - M - 24, y + 52);
-  g.textAlign = "left"; g.font = RF(400, 25); g.fillStyle = MUT;
-  let ry = y + 92;
-  if(info.covered){ wrapLines(g, "For " + info.covered, IW - 320).slice(0, 3).forEach(l => { g.fillText(l, M + 24, ry); ry += 34; }); }
-  const paidBy = "Paid by " + (p.mode || "Cash") + (p.note ? "  ·  " + p.note : "");
-  wrapLines(g, paidBy, IW - 320).slice(0, 2).forEach(l => { g.fillText(l, M + 24, ry); ry += 34; });
-  y = ry + 14; g.fillStyle = LINE; g.fillRect(M, y, IW, 2);
-  /* Total */
-  y += 2; g.fillStyle = SOFT; g.fillRect(M, y, IW, 86);
-  g.textAlign = "left"; g.font = RF(700, 30); g.fillStyle = INK; g.fillText("Amount received", M + 24, y + 55);
-  g.textAlign = "right"; g.font = RF(700, 42); g.fillStyle = GOOD; g.fillText("₹" + plain(p.amount), RW - M - 24, y + 58);
-  y += 86 + 46;
-  g.textAlign = "left"; g.font = RF("italic 400", 25); g.fillStyle = INK;
-  wrapLines(g, "Rupees " + inWords(p.amount) + " only", IW).slice(0, 2).forEach(l => { g.fillText(l, M, y); y += 36; });
-  y += 18;
-  /* Balance */
+  y += bh + 26;
+  /* This payment */
+  rrect(g, M, y, IW, 96, 14); g.strokeStyle = GOOD; g.lineWidth = 2; g.stroke();
+  g.textAlign = "left"; g.font = RF(400, 21); g.fillStyle = MUT; g.fillText("Amount received", M + 24, y + 36);
+  g.font = RF(700, 40); g.fillStyle = GOOD; g.fillText("₹" + plain(p.amount), M + 24, y + 80);
+  g.font = RF(400, 22); g.fillStyle = INK;
+  const pl = ["Paid by " + (p.mode || "Cash") + (p.note ? " · " + p.note : ""), info.covered ? "For " + info.covered : ""].filter(Boolean);
+  pl.forEach((l, k) => g.fillText(fitText(g, l, IW - 300 - 170), M + 300, y + 40 + k * 32));
+  /* PAID stamp */
+  g.save(); g.translate(RW - M - 92, y + 48); g.rotate(-0.16); g.globalAlpha = 0.9;
+  rrect(g, -74, -32, 148, 64, 12); g.lineWidth = 4; g.strokeStyle = GOOD; g.stroke();
+  g.textAlign = "center"; g.font = RF(700, 34); g.fillStyle = GOOD; g.fillText("PAID", 0, 12); g.restore();
+  y += 96 + 24;
+  /* Month table */
+  const cols = [{l:"Month", x: M + 20, a: "left"}, {l:"Fee", x: M + 330, a: "right"}, {l:"Paid", x: M + 520, a: "right"}, {l:"Date of payment", x: M + 780, a: "center"}, {l:"Mode", x: RW - M - 20, a: "right"}];
+  g.fillStyle = ACC; g.fillRect(M, y, IW, 44);
+  g.font = RF(700, 21); g.fillStyle = "#fff"; cols.forEach(cl => { g.textAlign = cl.a; g.fillText(cl.l.toUpperCase(), cl.x, y + 29); }); y += 44;
+  const rowH = 35;
+  const rows = [];
+  if(d && (+s.openingBalance || 0) > 0) rows.push({label: "Previous dues", fee: +s.openingBalance, paid: (+s.openingBalance) - dFull.openingLeft, by: [], hi: false});
+  if(dFull){
+    const thisIds = new Set([p.id]);
+    dFull.allMonths.forEach(m => {
+      if(m.i < dFull.join){ rows.push({label: monthLabel(st, m.i, "en"), fee: null, paid: 0, by: [], na: true}); return; }
+      rows.push({label: monthLabel(st, m.i, "en"), fee: m.due, paid: m.paid, by: m.by, hi: m.by.some(x => thisIds.has(x.id)), billed: d && m.i < d.end});
+    });
+  }
+  rows.forEach((r, k) => {
+    if(r.hi){ g.fillStyle = HI; g.fillRect(M, y, IW, rowH); }
+    else if(k % 2){ g.fillStyle = "#F7F8FB"; g.fillRect(M, y, IW, rowH); }
+    const by = r.by || [];
+    const last = by.length ? by[by.length - 1] : null;
+    const modes = [...new Set(by.map(x => x.mode || "Cash"))].join(", ");
+    g.font = RF(r.hi ? 700 : 500, 22); g.fillStyle = r.na ? "#9AA3B2" : INK;
+    g.textAlign = "left"; g.fillText(r.label, cols[0].x, y + 24);
+    g.textAlign = "right"; g.fillText(r.na ? "—" : (r.fee ? "₹" + plain(r.fee) : "No fee"), cols[1].x, y + 24);
+    const owed = !r.na && r.fee && r.paid < r.fee && (r.billed || r.label === "Previous dues");
+    g.fillStyle = r.paid > 0 ? (r.paid >= (r.fee || 0) ? GOOD : "#B07400") : (owed ? BAD : "#9AA3B2");
+    g.fillText(r.paid > 0 ? "₹" + plain(r.paid) : (owed ? "Due" : "—"), cols[2].x, y + 24);
+    g.fillStyle = INK; g.textAlign = "center"; g.fillText(last ? fmtDate(last.date) : "", cols[3].x, y + 24);
+    g.textAlign = "right"; g.fillText(fitText(g, modes, 200), cols[4].x, y + 24);
+    y += rowH;
+  });
+  g.fillStyle = LINE; g.fillRect(M, y, IW, 2); y += 2;
+  /* Totals */
+  g.fillStyle = SOFT; g.fillRect(M, y, IW, 64);
+  const paidTotal = d ? d.paid : (+p.amount || 0);
+  g.textAlign = "left"; g.font = RF(700, 25); g.fillStyle = INK; g.fillText("Total received this session: ₹" + plain(paidTotal), M + 20, y + 41);
   if(info.balance != null){
     const owe = info.balance > 0;
-    rrect(g, M, y, IW, 84, 14); g.fillStyle = owe ? "#FBECEA" : "#E5F3EA"; g.fill();
-    g.textAlign = "left"; g.font = RF(600, 26); g.fillStyle = owe ? BAD : GOOD;
-    g.fillText(owe ? "Balance pending as of " + fmtDate(p.date) : (info.advance > 0 ? "Paid in advance as of " + fmtDate(p.date) : "No dues pending as of " + fmtDate(p.date)), M + 26, y + 52);
-    g.textAlign = "right"; g.font = RF(700, 32); g.fillText(owe ? "₹" + plain(info.balance) : (info.advance > 0 ? "₹" + plain(info.advance) : "Nil"), RW - M - 26, y + 54);
-    y += 84 + 34;
+    g.textAlign = "right"; g.fillStyle = owe ? BAD : GOOD;
+    g.fillText(owe ? "Balance due: ₹" + plain(info.balance) : (info.advance > 0 ? "Advance: ₹" + plain(info.advance) : "No dues"), RW - M - 20, y + 41);
   }
-  if(st.receiptNote){ g.textAlign = "left"; g.font = RF(400, 22); g.fillStyle = MUT; wrapLines(g, st.receiptNote, IW).slice(0, 3).forEach(l => { g.fillText(l, M, y); y += 31; }); }
-  /* Stamp and signature */
-  const sy = RH - 250;
-  g.save(); g.translate(M + 140, sy + 36); g.rotate(-0.16); g.globalAlpha = 0.85;
-  rrect(g, -118, -50, 236, 100, 16); g.lineWidth = 5; g.strokeStyle = GOOD; g.stroke();
-  g.textAlign = "center"; g.font = RF(700, 50); g.fillStyle = GOOD; g.fillText("PAID", 0, 16);
-  g.font = RF(600, 17); g.fillText(fmtDate(p.date).toUpperCase(), 0, 40); g.restore();
-  g.fillStyle = INK; g.fillRect(RW - M - 340, sy + 52, 340, 2);
-  g.textAlign = "center"; g.font = RF(400, 23); g.fillStyle = MUT; g.fillText("Authorised signatory", RW - M - 170, sy + 88);
-  if(st.signatory){ g.font = RF(600, 24); g.fillStyle = INK; g.fillText(fitText(g, st.signatory, 330), RW - M - 170, sy + 122); }
-  /* Footer */
-  g.fillStyle = LINE; g.fillRect(M, RH - 110, IW, 2);
-  g.textAlign = "center"; g.font = RF(400, 20); g.fillStyle = MUT;
-  g.fillText("This is a computer-generated receipt and is valid without a signature.", RW/2, RH - 70);
-  g.fillStyle = ACC; g.fillRect(0, RH - 18, RW, 18);
+  y += 64 + 36;
+  g.textAlign = "left"; g.font = RF("italic 400", 22); g.fillStyle = INK;
+  g.fillText(fitText(g, "Received with thanks: Rupees " + inWords(p.amount) + " only", IW), M, y); y += 20;
+  /* Footer area: signature + note, then picture uses what's left */
+  const footTop = RH - 150;
+  g.fillStyle = INK; g.fillRect(RW - M - 300, footTop + 40, 300, 2);
+  g.textAlign = "center"; g.font = RF(400, 20); g.fillStyle = MUT; g.fillText("Authorised signatory", RW - M - 150, footTop + 68);
+  if(st.signatory){ g.font = RF(600, 21); g.fillStyle = INK; g.fillText(fitText(g, st.signatory, 300), RW - M - 150, footTop + 96); }
+  g.textAlign = "left"; g.font = RF(400, 19); g.fillStyle = MUT;
+  const notes = [st.receiptNote, "Computer-generated receipt; valid without signature."].filter(Boolean);
+  notes.forEach((l, k) => wrapLines(g, l, IW - 340).slice(0, 2).forEach((ln, kk) => g.fillText(ln, M, footTop + 48 + k * 30 + kk * 24)));
+  if(qr){
+    const top = y + 14, avail = footTop - top - 6;
+    if(avail > 120) drawFit(g, qr, M, top, IW, Math.min(avail, 380));
+  }
+  g.fillStyle = ACC; g.fillRect(0, RH - 14, RW, 14);
   return c;
 }
-function canvasJpeg(c){
-  return new Promise((res, rej) => c.toBlob(b => b ? b.arrayBuffer().then(buf => res(new Uint8Array(buf))) : rej(new Error("image")), "image/jpeg", 0.9));
+function canvasJpeg(c, q){
+  return new Promise((res, rej) => c.toBlob(b => b ? b.arrayBuffer().then(buf => res(new Uint8Array(buf))) : rej(new Error("image")), "image/jpeg", q || 0.9));
 }
-/* Minimal PDF writer: one JPEG per A5 page. No library needed. */
-function jpegPdf(pages, title){
-  const PW = 419.53, PH = 595.28;
+/* Minimal PDF writer: pages of JPEG images placed at given positions (points). No library needed.
+   pages: [{pw, ph, items: [{bytes, w, h, x, y, dw, dh}]}] — x/y from the top-left */
+function pdfFromImages(pages, title){
   const enc = new TextEncoder(); const parts = []; let len = 0; const off = [];
   const push = x => { const b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); len += b.length; };
   const obj = (id, fn) => { off[id] = len; push(id + " 0 obj\n"); fn(); push("\nendobj\n"); };
   push(new Uint8Array([0x25,0x50,0x44,0x46,0x2D,0x31,0x2E,0x34,0x0A,0x25,0xE2,0xE3,0xCF,0xD3,0x0A]));
-  const n = pages.length;
-  const pid = k => 4 + 3*k, cid = k => 5 + 3*k, iid = k => 6 + 3*k;
-  const total = 4 + 3*n;
+  let next = 4; const pageIds = [];
+  const plan = pages.map(pg => { const pid = next++, cid = next++; const imgs = pg.items.map(() => next++); pageIds.push(pid); return {pg, pid, cid, imgs}; });
+  const total = next;
   obj(1, () => push("<< /Type /Catalog /Pages 2 0 R >>"));
-  obj(2, () => push("<< /Type /Pages /Kids [" + pages.map((_, k) => pid(k) + " 0 R").join(" ") + "] /Count " + n + " >>"));
-  const safe = String(title || "Fee receipt").replace(/[^\x20-\x7E]/g, "").replace(/[()\\]/g, "");
+  obj(2, () => push("<< /Type /Pages /Kids [" + pageIds.map(id => id + " 0 R").join(" ") + "] /Count " + pages.length + " >>"));
+  const safe = String(title || "Document").replace(/[^\x20-\x7E]/g, "").replace(/[()\\]/g, "");
   obj(3, () => push("<< /Title (" + safe + ") /Producer (School Fee Register) >>"));
-  pages.forEach((pg, k) => {
-    obj(pid(k), () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${iid(k)} 0 R >> >> /Contents ${cid(k)} 0 R >>`));
-    const cs = `q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
-    obj(cid(k), () => { push("<< /Length " + cs.length + " >>\nstream\n" + cs + "\nendstream"); });
-    obj(iid(k), () => { push(`<< /Type /XObject /Subtype /Image /Width ${pg.w} /Height ${pg.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pg.bytes.length} >>\nstream\n`); push(pg.bytes); push("\nendstream"); });
+  const f = n => (Math.round(n * 100) / 100).toString();
+  plan.forEach(({pg, pid, cid, imgs}) => {
+    obj(pid, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(pg.pw)} ${f(pg.ph)}] /Resources << /XObject << ${imgs.map((id, k) => "/Im" + k + " " + id + " 0 R").join(" ")} >> >> /Contents ${cid} 0 R >>`));
+    const cs = pg.items.map((it, k) => `q ${f(it.dw)} 0 0 ${f(it.dh)} ${f(it.x)} ${f(pg.ph - it.y - it.dh)} cm /Im${k} Do Q`).join("\n");
+    obj(cid, () => push("<< /Length " + cs.length + " >>\nstream\n" + cs + "\nendstream"));
+    pg.items.forEach((it, k) => obj(imgs[k], () => { push(`<< /Type /XObject /Subtype /Image /Width ${it.w} /Height ${it.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${it.bytes.length} >>\nstream\n`); push(it.bytes); push("\nendstream"); }));
   });
   const xref = len;
   let x = "xref\n0 " + total + "\n0000000000 65535 f \n";
   for(let i = 1; i < total; i++) x += String(off[i]).padStart(10, "0") + " 00000 n \n";
   push(x + "trailer\n<< /Size " + total + " /Root 1 0 R /Info 3 0 R >>\nstartxref\n" + xref + "\n%%EOF\n");
   return new Blob(parts, {type: "application/pdf"});
+}
+/* One full A5 page per image (receipts) */
+function jpegPdf(pages, title){
+  const PW = 419.53, PH = 595.28;
+  return pdfFromImages(pages.map(pg => ({pw: PW, ph: PH, items: [{bytes: pg.bytes, w: pg.w, h: pg.h, x: 0, y: 0, dw: PW, dh: PH}]})), title);
 }
 async function receiptPdf(items, title){
   const st = settings(); const pages = [];
@@ -1358,6 +1932,262 @@ function canShareFiles(){
   try { return !!(navigator.canShare && navigator.canShare({files: [new File(["x"], "x.pdf", {type: "application/pdf"})]})); } catch(e){ return false; }
 }
 
+/* ---------- ID cards ---------- */
+const CW = 1012, CH = 638; /* CR80 card, 85.6 × 54 mm at 300 dpi */
+function idValidText(st){
+  const v = st.idValidUntil || ymd(new Date(st.startYear + 1, st.startMonth - 1, 0));
+  const [y, m, d] = v.split("-").map(Number); return d + " " + ["January","February","March","April","May","June","July","August","September","October","November","December"][m-1] + " " + y;
+}
+async function drawIdCard(s, st){
+  await receiptFonts();
+  const [logo, photo] = await Promise.all([logoData(st).then(loadImg), studentPhoto(s).then(loadImg)]);
+  const c = document.createElement("canvas"); c.width = CW; c.height = CH; const g = c.getContext("2d");
+  const INK = "#15203A", MUT = "#5A6477", ACC = "#1E4EA6", DARK = "#16306B", RED = "#C0392B", GOLD = "#F6C343";
+  g.fillStyle = "#fff"; g.fillRect(0, 0, CW, CH);
+  /* Header */
+  const hx = logo ? 140 : 36;
+  if(logo) drawFit(g, logo, 30, 14, 96, 96);
+  g.textAlign = logo ? "left" : "center"; const cx = logo ? hx : CW / 2; const tw = CW - hx - 30;
+  let sz = 44; g.font = RF(700, sz); const school = (st.schoolName || "Institute").toUpperCase();
+  while(g.measureText(school).width > tw && sz > 24){ sz -= 2; g.font = RF(700, sz); }
+  g.fillStyle = DARK; g.fillText(school, cx, 62);
+  g.font = RF(600, 21); g.fillStyle = MUT; g.fillText([st.regNo ? "Reg. No. " + st.regNo : "", "Session " + sessionKey(st)].filter(Boolean).join("   ·   "), cx, 96);
+  g.fillStyle = ACC; g.fillRect(0, 122, CW, 44);
+  g.textAlign = "center"; g.font = RF(700, 25); g.fillStyle = "#fff"; g.fillText("STUDENT IDENTITY CARD", CW / 2, 152);
+  /* Photo */
+  const px = 34, py = 186, pw = 210, ph = 262;
+  rrect(g, px - 4, py - 4, pw + 8, ph + 8, 14); g.fillStyle = ACC; g.fill();
+  g.save(); rrect(g, px, py, pw, ph, 11); g.clip();
+  if(photo){ const r = Math.max(pw / photo.naturalWidth, ph / photo.naturalHeight); const w = photo.naturalWidth * r, hh = photo.naturalHeight * r; g.drawImage(photo, px + (pw - w) / 2, py + (ph - hh) / 2, w, hh); }
+  else { g.fillStyle = "#E9EEF8"; g.fillRect(px, py, pw, ph); g.fillStyle = "#9AAAC8"; g.font = RF(700, 70); g.textAlign = "center"; g.fillText(initials(s.name), px + pw / 2, py + ph / 2 + 24); g.font = RF(400, 18); g.fillText("Photo", px + pw / 2, py + ph - 20); }
+  g.restore();
+  /* Details */
+  const dx = 280, dw = CW - dx - 32;
+  g.textAlign = "left"; sz = 38; g.font = RF(700, sz);
+  while(g.measureText(s.name).width > dw && sz > 24){ sz -= 2; g.font = RF(700, sz); }
+  g.fillStyle = INK; g.fillText(s.name, dx, 222);
+  const rows = [["Father's name", s.parentName], ["Class", classLabel(s) ? classTitle(s.cls) + (s.section ? " – " + s.section : "") : ""], ["Reg. no.", s.regNo], ["Date of birth", s.dob ? fmtDate(s.dob) : ""], ["Mobile", [s.phone || s.parentMobile, s.parentMobile && s.parentMobile !== s.phone ? s.parentMobile : ""].filter(Boolean).join(", ")]].filter(r => r[1]);
+  let ry = 266;
+  rows.slice(0, 5).forEach(([k, v]) => {
+    g.font = RF(400, 19); g.fillStyle = MUT; g.fillText(k, dx, ry);
+    g.font = RF(700, 25); g.fillStyle = INK; g.fillText(fitText(g, v, dw - 170), dx + 168, ry);
+    ry += 40;
+  });
+  if(s.bloodGroup){
+    const bx = CW - 32 - 120, by = 186;
+    rrect(g, bx, by, 120, 50, 10); g.fillStyle = RED; g.fill();
+    g.textAlign = "center"; g.font = RF(400, 13); g.fillStyle = "#fff"; g.fillText("BLOOD GROUP", bx + 60, by + 17);
+    g.font = RF(700, 24); g.fillText(s.bloodGroup, bx + 60, by + 42); g.textAlign = "left";
+  }
+  if(s.address){ g.font = RF(400, 19); g.fillStyle = MUT; g.fillText(fitText(g, "Address: " + s.address, CW - 68), 34, 486); }
+  /* Footer */
+  g.fillStyle = DARK; g.fillRect(0, CH - 128, CW, 128);
+  const vw = 250; g.fillStyle = GOLD; g.fillRect(CW - vw, CH - 128, vw, 128);
+  g.textAlign = "center"; g.fillStyle = DARK; g.font = RF(600, 18); g.fillText("VALID UP TO", CW - vw / 2, CH - 78);
+  g.font = RF(700, 24); g.fillText(idValidText(st).toUpperCase(), CW - vw / 2, CH - 46);
+  g.textAlign = "left"; g.fillStyle = "#fff"; g.font = RF(400, 20);
+  const foot = [st.schoolAddress, st.schoolPhone ? "Ph. " + st.schoolPhone : ""].filter(Boolean);
+  let fy = CH - 84; wrapLines(g, foot.join("  ·  "), CW - vw - 64).slice(0, 3).forEach(l => { g.fillText(l, 32, fy); fy += 28; });
+  if(!foot.length){ g.fillText("If found, please return to the institute.", 32, CH - 56); }
+  g.strokeStyle = "#C9D1E0"; g.lineWidth = 2; g.strokeRect(1, 1, CW - 2, CH - 2);
+  return c;
+}
+async function idCardsPdf(list, title){
+  const st = settings();
+  const cards = [];
+  for(const s of list){ const c = await drawIdCard(s, st); cards.push({w: c.width, h: c.height, bytes: await canvasJpeg(c, 0.92)}); }
+  const cw = 85.6 * 72 / 25.4, ch = 54 * 72 / 25.4;
+  if(list.length === 1) return pdfFromImages([{pw: cw, ph: ch, items: [Object.assign({x: 0, y: 0, dw: cw, dh: ch}, cards[0])]}], title);
+  const PW = 595.28, PH = 841.89, gx = 18, gy = 8, cols = 2, rowsN = 5;
+  const left = (PW - cols * cw - gx) / 2, top = (PH - rowsN * ch - (rowsN - 1) * gy) / 2;
+  const pages = [];
+  cards.forEach((cd, k) => {
+    const pi = Math.floor(k / (cols * rowsN)), slot = k % (cols * rowsN);
+    if(!pages[pi]) pages[pi] = {pw: PW, ph: PH, items: []};
+    pages[pi].items.push(Object.assign({x: left + (slot % cols) * (cw + gx), y: top + Math.floor(slot / cols) * (ch + gy), dw: cw, dh: ch}, cd));
+  });
+  return pdfFromImages(pages, title);
+}
+function idCardModal(id){
+  const s = S.students.find(x => x.id === id); if(!s) return;
+  const st = settings(); const fname = "ID-card-" + String(s.name).replace(/[^\w]+/g, "-").replace(/^-|-$/g, "");
+  openModal(`${modalHead("ID card – " + s.name)}
+  <div class="modal-b">
+    <div class="receipt-frame" id="id-frame" style="min-height:120px"><div class="loading" style="padding:30px"><div class="spinner"></div>Making the ID card…</div></div>
+    ${!s.photoV ? `<p class="small" style="margin:0;color:var(--marigold)">No photo yet. Add one with <b>Edit → Add photo</b>.</p>` : ""}
+    ${!s.bloodGroup || !s.dob ? `<p class="small muted" style="margin:0">Blood group or date of birth missing. Add them in Edit to show them on the card.</p>` : ""}
+  </div>
+  <div class="modal-f">
+    <button class="btn" data-act="edit-student" data-id="${h(s.id)}" style="margin-right:auto">Edit details</button>
+    <button class="btn" id="id-png">${ICONS.download}Image (PNG)</button>
+    <button class="btn btn-primary" id="id-pdf">${ICONS.download}PDF (card size)</button>
+  </div>`, {wide: true, onMount: async r => {
+    let canvas = null;
+    try { canvas = await drawIdCard(s, st); const fr = r.querySelector("#id-frame"); if(fr.isConnected) fr.innerHTML = `<img alt="ID card for ${h(s.name)}" src="${canvas.toDataURL("image/jpeg", 0.9)}" style="max-height:none;border-radius:12px">`; }
+    catch(e){ r.querySelector("#id-frame").innerHTML = `<p class="muted">Couldn't draw the card.</p>`; }
+    r.querySelector("#id-png").addEventListener("click", async () => { if(!canvas) return; canvas.toBlob(b => b && saveFile(b, fname + ".png"), "image/png"); });
+    r.querySelector("#id-pdf").addEventListener("click", async e => { const b = e.currentTarget; b.disabled = true; try { await saveFile(await idCardsPdf([s], "ID card " + s.name), fname + ".pdf"); } finally { b.disabled = false; } });
+  }});
+}
+async function bulkIdCards(btn){
+  const f = S.f;
+  let list = activeStudents();
+  if(f.cls) list = list.filter(s => String(s.cls) === f.cls);
+  const q = f.q.trim().toLowerCase(); if(q) list = list.filter(s => [s.name, s.parentName, s.phone, s.cls, s.regNo].some(v => String(v||"").toLowerCase().includes(q)));
+  list.sort((a,b) => classRank(a.cls) - classRank(b.cls) || a.name.localeCompare(b.name));
+  if(!list.length){ toast("No students to make ID cards for"); return; }
+  const noPhoto = list.filter(s => !s.photoV).length;
+  confirmModal("ID cards for " + (f.cls ? classTitle(f.cls) : "all classes"), `${list.length} cards on A4 pages, 10 per page, at real card size (85.6 × 54 mm) to print and cut.${noPhoto ? ` <b>${noPhoto}</b> ${noPhoto===1?"student has":"students have"} no photo yet.` : ""}`, "Make PDF", false, async () => {
+    const ok = document.getElementById("confirm-ok"); if(ok) ok.textContent = "Making " + list.length + " cards…";
+    try { await saveFile(await idCardsPdf(list, "ID cards"), "ID-cards-" + (f.cls ? classTitle(f.cls).replace(/\s+/g, "-") : "all") + ".pdf"); closeModal(); }
+    catch(e){ toast("Couldn't make the ID cards."); closeModal(); }
+  });
+}
+
+/* ---------- birthdays ---------- */
+function bdayThisYear(dob, ref){
+  if(!dob || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) return null;
+  const [, m, d] = dob.split("-").map(Number); const y = ref.getFullYear();
+  const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  return new Date(y, m - 1, m === 2 && d === 29 && !leap ? 28 : d);
+}
+function birthdaysOn(date){
+  const d0 = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  return activeStudents().filter(s => { const b = bdayThisYear(s.dob, d0); return b && b.getTime() === d0.getTime(); });
+}
+function upcomingBirthdays(days){
+  const t = new Date(); const d0 = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  return activeStudents().map(s => {
+    let b = bdayThisYear(s.dob, d0); if(!b) return null;
+    if(b < d0) b = bdayThisYear(s.dob, new Date(d0.getFullYear() + 1, 0, 1));
+    const inDays = Math.round((b - d0) / 86400000);
+    return {s, date: b, inDays, age: ageOn(s.dob, b)};
+  }).filter(x => x && x.inDays <= days).sort((a, b) => a.inDays - b.inDays || a.s.name.localeCompare(b.s.name));
+}
+/* Next birthday (today counts): date, days away and the age they turn */
+function nextBday(s){
+  const t = new Date(); const d0 = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  let b = bdayThisYear(s.dob, d0); if(!b) return null;
+  if(b < d0) b = bdayThisYear(s.dob, new Date(d0.getFullYear() + 1, 0, 1));
+  return {date: b, inDays: Math.round((b - d0) / 86400000), age: ageOn(s.dob, b)};
+}
+function wishText(s, st, lang){
+  const nb = nextBday(s);
+  return fill(st.templates[lang === "hi" ? "birthday_hi" : "birthday_en"], {student: s.name, parent: s.parentName || "", class: classTitle(s.cls), age: nb ? nb.age : "", school: st.schoolName, phone: st.schoolPhone || ""});
+}
+function viewBirthdays(){
+  const st = settings(); const lang = st.lang === "hi" ? "hi" : "en";
+  const up = upcomingBirthdays(45);
+  const today = up.filter(x => x.inDays === 0), week = up.filter(x => x.inDays > 0 && x.inDays <= 7), later = up.filter(x => x.inDays > 7);
+  const noDob = activeStudents().filter(s => !s.dob).length;
+  const card = x => `<div class="card bday">
+      <div class="avatar lg" data-photo="${h(x.s.id)}">${h(initials(x.s.name))}</div>
+      <div style="flex:1;min-width:0"><b>${h(x.s.name)}</b><div class="small muted">${h(classTitle(x.s.cls))} · turns ${x.age}</div>
+        <div class="actions" style="justify-content:flex-start;margin-top:8px">
+          <button class="btn btn-sm btn-primary" data-act="bcard" data-id="${h(x.s.id)}">${ICONS.cake}Birthday card</button>
+          ${phoneOk(x.s.studentWhatsapp || x.s.phone) ? `<a class="btn btn-sm btn-wa" href="${h(waLink(x.s.studentWhatsapp || x.s.phone, wishText(x.s, st, lang)))}" target="_blank" rel="noopener">${ICONS.wa}Send wish</a>` : ""}
+        </div>
+      </div></div>`;
+  const line = x => `<div class="row click" style="grid-template-columns:110px minmax(0,1fr) auto" data-act="bcard" data-id="${h(x.s.id)}">
+      <span class="small"><b>${x.date.getDate()} ${MN[x.date.getMonth()]}</b><br><span class="muted">${x.inDays === 1 ? "Tomorrow" : "in " + x.inDays + " days"}</span></span>
+      <div class="who who-av"><span class="avatar" data-photo="${h(x.s.id)}">${h(initials(x.s.name))}</span><span class="who-t"><b>${h(x.s.name)}</b><span>${h(classTitle(x.s.cls))} · turns ${x.age}</span></span></div>
+      <span class="chev-c">${ICONS.chev}</span></div>`;
+  return `
+  <div class="ph"><div><h1>Birthdays</h1><p>${today.length ? `<b>${today.length}</b> today` : "No birthdays today"} · ${week.length} this week</p></div>
+    <div class="ph-actions"><div class="seg" role="group" aria-label="Message language"><button data-act="lang" data-lang="en" aria-pressed="${lang==="en"}">English</button><button data-act="lang" data-lang="hi" aria-pressed="${lang==="hi"}">हिंदी</button></div></div></div>
+  ${banners()}
+  ${today.length ? `<h2 class="sec-h">🎂 Today</h2><div class="bday-grid">${today.map(card).join("")}</div>` : ""}
+  <h2 class="sec-h">Next 7 days</h2>
+  <div class="card"><div class="rows">${week.length ? week.map(line).join("") : `<div class="empty" style="padding:20px">No birthdays in the next week.</div>`}</div></div>
+  <h2 class="sec-h">Later</h2>
+  <div class="card"><div class="rows">${later.length ? later.map(line).join("") : `<div class="empty" style="padding:20px">No other birthdays in the next 45 days.</div>`}</div></div>
+  ${noDob ? `<p class="small muted" style="margin-top:12px">${noDob} ${noDob===1?"student has":"students have"} no date of birth saved. Add it in their details to see their birthday here.</p>` : ""}`;
+}
+const BDAY_W = 1080, BDAY_H = 1350;
+async function drawBirthdayCard(s, st){
+  await receiptFonts();
+  try { await document.fonts.load('700 120px "Bricolage Grotesque"', "Happy Birthday"); } catch(e){}
+  const [logo, photo] = await Promise.all([logoData(st).then(loadImg), studentPhoto(s).then(loadImg)]);
+  const c = document.createElement("canvas"); c.width = BDAY_W; c.height = BDAY_H; const g = c.getContext("2d");
+  let seed = [...String(s.id)].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) >>> 0;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const grad = g.createLinearGradient(0, 0, BDAY_W, BDAY_H); grad.addColorStop(0, "#FFF3D6"); grad.addColorStop(0.55, "#FFE3EC"); grad.addColorStop(1, "#E3ECFF");
+  g.fillStyle = grad; g.fillRect(0, 0, BDAY_W, BDAY_H);
+  const colors = ["#F94144", "#F8961E", "#F9C74F", "#43AA8B", "#577590", "#9B5DE5", "#F15BB5", "#00BBF9"];
+  for(let i = 0; i < 140; i++){
+    g.save(); g.globalAlpha = 0.75; g.fillStyle = colors[Math.floor(rnd() * colors.length)];
+    const x = rnd() * BDAY_W, y = rnd() * BDAY_H, sz = 6 + rnd() * 14; g.translate(x, y); g.rotate(rnd() * Math.PI);
+    if(rnd() < 0.5) g.fillRect(-sz / 2, -sz / 4, sz, sz / 2); else { g.beginPath(); g.arc(0, 0, sz / 2.4, 0, Math.PI * 2); g.fill(); }
+    g.restore();
+  }
+  /* Bunting */
+  g.strokeStyle = "#8A6A3B"; g.lineWidth = 3; g.beginPath(); g.moveTo(-20, 40); g.quadraticCurveTo(BDAY_W / 2, 150, BDAY_W + 20, 40); g.stroke();
+  for(let i = 0; i < 13; i++){
+    const t = (i + 0.5) / 13, x = (1 - t) * (1 - t) * -20 + 2 * (1 - t) * t * (BDAY_W / 2) + t * t * (BDAY_W + 20), y = (1 - t) * (1 - t) * 40 + 2 * (1 - t) * t * 150 + t * t * 40;
+    g.fillStyle = colors[i % colors.length]; g.beginPath(); g.moveTo(x - 34, y); g.lineTo(x + 34, y); g.lineTo(x, y + 78); g.closePath(); g.fill();
+  }
+  /* Balloons */
+  [[110, 420, "#F94144"], [200, 330, "#F9C74F"], [960, 400, "#00BBF9"], [880, 300, "#9B5DE5"]].forEach(([x, y, col]) => {
+    g.strokeStyle = "rgba(90,70,40,.5)"; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y + 70); g.quadraticCurveTo(x + 20, y + 170, x - 10, y + 260); g.stroke();
+    g.fillStyle = col; g.beginPath(); g.ellipse(x, y, 56, 70, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "rgba(255,255,255,.35)"; g.beginPath(); g.ellipse(x - 18, y - 24, 12, 20, -0.4, 0, Math.PI * 2); g.fill();
+  });
+  g.textAlign = "center";
+  g.font = '700 132px "Bricolage Grotesque", "Noto Sans", sans-serif'; g.fillStyle = "#D6336C"; g.fillText("Happy", BDAY_W / 2, 300);
+  g.fillStyle = "#1E4EA6"; g.fillText("Birthday!", BDAY_W / 2, 430);
+  /* Photo circle */
+  const cx = BDAY_W / 2, cy = 720, rad = 210;
+  g.save(); g.shadowColor = "rgba(0,0,0,.18)"; g.shadowBlur = 30; g.beginPath(); g.arc(cx, cy, rad + 16, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill(); g.restore();
+  g.save(); g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI * 2); g.clip();
+  if(photo){ const r = Math.max(rad * 2 / photo.naturalWidth, rad * 2 / photo.naturalHeight); const w = photo.naturalWidth * r, hh = photo.naturalHeight * r; g.drawImage(photo, cx - w / 2, cy - rad * 0.92 - (hh - rad * 2) * 0.1, w, hh); }
+  else { const gg = g.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad); gg.addColorStop(0, "#F8961E"); gg.addColorStop(1, "#D6336C"); g.fillStyle = gg; g.fillRect(cx - rad, cy - rad, rad * 2, rad * 2); g.fillStyle = "#fff"; g.font = RF(700, 150); g.fillText(initials(s.name), cx, cy + 52); }
+  g.restore();
+  g.lineWidth = 8; g.strokeStyle = "#F9C74F"; g.beginPath(); g.arc(cx, cy, rad + 16, 0, Math.PI * 2); g.stroke();
+  /* Name */
+  let sz = 72; g.font = RF(700, sz); const nm = s.name; while(g.measureText(nm).width > BDAY_W - 120 && sz > 40){ sz -= 3; g.font = RF(700, sz); }
+  g.fillStyle = "#15203A"; g.fillText(nm, cx, 1030);
+  const nb = nextBday(s);
+  const turning = nb && nb.age ? "Turning " + nb.age + (nb.inDays === 0 ? " today" : " on " + nb.date.getDate() + " " + MN[nb.date.getMonth()]) : "";
+  g.font = RF(600, 34); g.fillStyle = "#5A6477"; g.fillText([classTitle(s.cls), turning].filter(Boolean).join("  ·  "), cx, 1084);
+  g.font = RF("italic 400", 32); g.fillStyle = "#15203A";
+  wrapLines(g, "Wishing you a wonderful year full of happiness, good health and success!", BDAY_W - 200).slice(0, 2).forEach((l, k) => g.fillText(l, cx, 1150 + k * 42));
+  /* Signature */
+  g.font = RF(700, 30); g.fillStyle = "#1E4EA6";
+  const sig = "— Team " + (st.schoolName || "");
+  if(logo){ const lw = 64; const tw = g.measureText(sig).width; const x0 = cx - (tw + lw + 14) / 2; drawFit(g, logo, x0, 1248, lw, lw); g.textAlign = "left"; g.fillText(sig, x0 + lw + 14, 1291); }
+  else g.fillText(sig, cx, 1290);
+  return c;
+}
+function birthdayModal(id){
+  const s = S.students.find(x => x.id === id); if(!s) return;
+  const st = settings(); const lang = st.lang === "hi" ? "hi" : "en";
+  const to = s.studentWhatsapp || s.phone; const text = wishText(s, st, lang);
+  const fname = "Happy-Birthday-" + String(s.name).replace(/[^\w]+/g, "-").replace(/^-|-$/g, "") + ".png";
+  const share = canShareFiles();
+  openModal(`${modalHead("Birthday card – " + s.name)}
+  <div class="modal-b">
+    <div class="receipt-frame" id="bc-frame"><div class="loading" style="padding:40px"><div class="spinner"></div>Making the card…</div></div>
+    ${phoneOk(to) ? `<div class="field"><label>WhatsApp wish to ${s.studentWhatsapp ? "the student" : h(s.parentName || "the parent")}</label><div class="preview">${h(text)}</div></div>` : ""}
+    <p class="small muted" style="margin:0">${share ? "<b>Share card</b> sends the picture itself: pick WhatsApp, then the person." : "To send the picture: tap <b>Download card</b>, then <b>Send wish</b>, and attach it in the chat with 📎 › Gallery."}</p>
+  </div>
+  <div class="modal-f">
+    <button class="btn" data-act="close" style="margin-right:auto">Close</button>
+    <button class="btn" id="bc-dl">${ICONS.download}Download card</button>
+    ${share ? `<button class="btn" id="bc-share">Share card</button>` : ""}
+    ${phoneOk(to) ? `<a class="btn btn-wa" href="${h(waLink(to, text))}" target="_blank" rel="noopener">${ICONS.wa}Send wish</a>` : ""}
+  </div>`, {onMount: async r => {
+    let blob = null;
+    try {
+      const c = await drawBirthdayCard(s, st);
+      const fr = r.querySelector("#bc-frame"); if(fr.isConnected) fr.innerHTML = `<img alt="Birthday card for ${h(s.name)}" src="${c.toDataURL("image/jpeg", 0.88)}">`;
+      blob = await new Promise(res => c.toBlob(res, "image/png"));
+    } catch(e){ r.querySelector("#bc-frame").innerHTML = `<p class="muted">Couldn't draw the card.</p>`; }
+    r.querySelector("#bc-dl").addEventListener("click", () => blob && saveFile(blob, fname));
+    const sh = r.querySelector("#bc-share");
+    if(sh) sh.addEventListener("click", async () => { if(!blob) return; try { await navigator.share({files: [new File([blob], fname, {type: "image/png"})], text}); } catch(x){ if(x && x.name !== "AbortError") toast("Couldn't open sharing. Download the card instead."); } });
+  }});
+}
+
 /* ---------- CSV ---------- */
 function parseCSV(text){
   const rows = []; let row = [], cell = "", q = false;
@@ -1374,44 +2204,132 @@ function parseCSV(text){
   return rows.filter(r => r.some(c => c.trim() !== ""));
 }
 function csvCell(v){ v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }
-const CSV_MAP = {
-  name:["name","student","student name","studentname"], cls:["class","std","standard","grade"], section:["section","sec","div","division"],
-  parentName:["parent","parent name","father","father name","father's name","guardian"],
-  phone:["phone","mobile","whatsapp","whatsapp number","mobile number","contact","phone number"],
-  monthlyFee:["fee","monthly fee","monthly_fee","fees","tuition"], openingBalance:["previous dues","opening","opening balance","arrears","old dues","previous"]
+/* Column headings we understand (lower-case). Includes the Google Form / REGISTRATION sheet headings. */
+const IMPORT_MAP = {
+  serialNo: ["record number", "s no", "s.no", "sno", "sr no", "serial no"],
+  regNo: ["reg. number", "reg number", "reg no", "reg. no", "registration no", "registration number", "rec.no."],
+  name: ["name", "student", "student name", "studentname", "name of student"],
+  cls: ["class", "std", "standard", "grade"],
+  section: ["section", "sec", "div", "division", "batch"],
+  parentName: ["father's name", "father name", "fathers name", "father", "parent", "parent name", "guardian"],
+  motherName: ["mother's name", "mother name", "mothers name", "mother"],
+  occupation: ["parent's occupation", "parents occupation", "occupation"],
+  address: ["address"],
+  dob: ["date of birth", "dob", "birth date", "birthday"],
+  gender: ["gender", "sex"],
+  bloodGroup: ["blood group", "blood"],
+  parentMobile: ["parent's mobile", "parents mobile", "parent mobile", "mobile", "mobile number", "contact"],
+  phone: ["parents whats app no.", "parents whatsapp no.", "parent's whatsapp", "parents whatsapp", "whatsapp", "whatsapp number", "phone", "phone number"],
+  studentMobile: ["student's mobile", "students mobile", "student mobile"],
+  studentWhatsapp: ["students whats app no.", "student's whatsapp", "students whatsapp", "student whatsapp"],
+  email: ["e-mail", "email", "email address"],
+  schoolName: ["school", "school name"],
+  studyMode: ["mode of study", "mode"],
+  admissionDate: ["date of admission", "admission date", "doa"],
+  remark: ["remark", "remarks"],
+  monthlyFee: ["fee", "monthly fee", "monthly_fee", "fees", "tuition"],
+  openingBalance: ["previous dues", "previous due", "opening", "opening balance", "arrears", "old dues", "previous"],
+  prevMaths: ["maths marks", "math marks", "maths"],
+  prevEnglish: ["english marks", "english"],
+  prevScience: ["science marks", "science"]
 };
+const ROMAN = {I:"1", II:"2", III:"3", IV:"4", V:"5", VI:"6", VII:"7", VIII:"8", IX:"9", X:"10", XI:"11", XII:"12"};
+function normClass(v){
+  let c = String(v == null ? "" : v).trim().toUpperCase().replace(/^CLASS\s*/, "").replace(/(ST|ND|RD|TH)$/, "").trim();
+  if(ROMAN[c]) return ROMAN[c];
+  if(/^\d+(\.0)?$/.test(c)) return String(parseInt(c, 10));
+  const map = {NUR:"Nursery", NURSERY:"Nursery", LKG:"LKG", UKG:"UKG"}; if(map[c]) return map[c];
+  return c ? String(v).trim() : "";
+}
+function normDate(v){
+  if(v == null || v === "") return "";
+  if(v instanceof Date && !isNaN(v)) return ymd(new Date(v.getFullYear(), v.getMonth(), v.getDate()));
+  if(typeof v === "number" && v > 20000 && v < 80000){ const d = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 86400000); return ymd(new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); }
+  const t = String(v).trim();
+  let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return m[1] + "-" + pad2(m[2]) + "-" + pad2(m[3]);
+  m = t.match(/^(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{2,4})$/);
+  if(m){ let y = +m[3]; if(y < 100) y += y > 40 ? 1900 : 2000; const d = +m[1], mo = +m[2]; if(mo >= 1 && mo <= 12 && d >= 1 && d <= 31) return y + "-" + pad2(mo) + "-" + pad2(d); }
+  return "";
+}
+function normPhoneText(v){ const t = String(v == null ? "" : v).trim().replace(/\.0+$/, ""); return /^\d{6,}$/.test(t.replace(/\s/g, "")) ? t.replace(/\s/g, "") : t; }
+function normGender(v){ const t = String(v || "").trim().toLowerCase(); return t.startsWith("m") ? "Male" : t.startsWith("f") ? "Female" : t ? "Other" : ""; }
+function normBlood(v){ const t = String(v || "").toUpperCase().replace(/\s+/g, "").replace("POSITIVE", "+").replace("NEGATIVE", "-").replace("VE", ""); return BLOOD_GROUPS.includes(t) ? t : (t || ""); }
+function normMode(v){ const t = String(v || "").toLowerCase(); return t.includes("online") ? "Online" : t ? "Classroom" : ""; }
 function importModal(){
-  openModal(`${modalHead("Import students from CSV")}
+  openModal(`${modalHead("Import students")}
   <div class="modal-b">
-    <p style="margin:0">In Excel, put one student per row with these column headings, then use <b>File › Save As › CSV</b>:</p>
-    <div class="preview" style="background:var(--bg);font-family:ui-monospace,monospace;font-size:13px">Name,Class,Section,Parent,Phone,Monthly Fee,Previous Dues
-Aarav Sharma,5,A,Rakesh Sharma,9876543210,1200,0</div>
-    <p class="small muted" style="margin:0">Only Name and Class are required. If Monthly Fee is empty, the class fee from Settings is used.</p>
+    <p style="margin:0">Choose an <b>Excel (.xlsx)</b> or <b>CSV</b> file with one student per row. Your Google Form responses sheet works as it is: Name, Father's Name, Mother's Name, Date of Birth, Blood Group, Parents Whats App No., Class, School, Date of Admission, REG. Number and so on.</p>
+    <div class="preview" style="background:var(--bg);font-family:ui-monospace,monospace;font-size:12.5px">Name,Class,Father's Name,Parents Whats App No.,Date of Birth,Blood Group,Date of Admission,REG. Number,Monthly Fee
+Aarav Sharma,VIII,Rakesh Sharma,9876543210,16/02/2012,B+,01/04/2026,2026-70,1800</div>
+    <p class="small muted" style="margin:0">Only Name and Class are needed. Class can be 8, VIII or Class 8. If Monthly Fee is empty, the class fee from Settings is used. Students already in the register (same Reg. number, or same name, father and class) are skipped. In an Excel file with several sheets, the <b>REGISTRATION</b> sheet is used, or else the first one.</p>
     <div id="imp-status"></div>
   </div>
-  <div class="modal-f"><button class="btn" data-act="copy" data-text="Name,Class,Section,Parent,Phone,Monthly Fee,Previous Dues">${ICONS.copy}Copy headings</button><button class="btn btn-primary" data-act="pick-csv">${ICONS.upload}Choose CSV file</button></div>`);
+  <div class="modal-f"><button class="btn" data-act="copy" data-text="Name,Class,Father's Name,Parents Whats App No.,Date of Birth,Blood Group,Date of Admission,REG. Number,Monthly Fee">${ICONS.copy}Copy headings</button><button class="btn btn-primary" data-act="pick-csv">${ICONS.upload}Choose file</button></div>`);
+}
+let xlsxLib = null;
+function loadXlsx(){
+  if(window.XLSX) return Promise.resolve(window.XLSX);
+  if(xlsxLib) return xlsxLib;
+  xlsxLib = new Promise((res, rej) => {
+    const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+    sc.onload = () => res(window.XLSX); sc.onerror = () => { xlsxLib = null; rej(new Error("Couldn't load the Excel reader. Check the internet connection, or save the sheet as CSV.")); };
+    document.head.appendChild(sc);
+  });
+  return xlsxLib;
+}
+async function readRows(file){
+  if(/\.xlsx?$/i.test(file.name)){
+    const X = await loadXlsx();
+    const wb = X.read(await file.arrayBuffer(), {type: "array", cellDates: true});
+    const name = wb.SheetNames.find(n => n.trim().toUpperCase() === "REGISTRATION") || wb.SheetNames[0];
+    return X.utils.sheet_to_json(wb.Sheets[name], {header: 1, raw: true, defval: ""});
+  }
+  return parseCSV(await file.text());
 }
 async function handleCSV(file){
   const status = $("#imp-status"); if(!status) return;
-  const text = await file.text();
-  const rows = parseCSV(text);
+  let rows;
+  try { rows = await readRows(file); } catch(e){ status.innerHTML = `<p style="color:var(--bad)">${h(e.message || "Couldn't read that file.")}</p>`; return; }
+  rows = rows.filter(r => r.some(c => String(c).trim() !== ""));
   if(rows.length < 2){ status.innerHTML = `<p style="color:var(--bad)">That file has no student rows.</p>`; return; }
-  const head = rows[0].map(x => x.trim().toLowerCase());
-  const col = {}; Object.entries(CSV_MAP).forEach(([k,names]) => { const i = head.findIndex(x => names.includes(x)); if(i >= 0) col[k] = i; });
+  const head = rows[0].map(x => String(x).trim().toLowerCase().replace(/\s+/g, " "));
+  const col = {}; Object.entries(IMPORT_MAP).forEach(([k, names]) => { const i = head.findIndex(x => names.includes(x)); if(i >= 0) col[k] = i; });
   if(col.name == null || col.cls == null){ status.innerHTML = `<p style="color:var(--bad)">Couldn't find the Name and Class columns. Check the headings in the first row.</p>`; return; }
   const st = settings();
-  const items = rows.slice(1).map(r => {
-    const g = k => col[k] != null ? String(r[col[k]] || "").trim() : "";
-    let cls = g("cls").replace(/^class\s*/i, "");
-    const map = {nur:"Nursery", nursery:"Nursery", lkg:"LKG", ukg:"UKG"}; if(map[cls.toLowerCase()]) cls = map[cls.toLowerCase()];
+  const regs = new Set(S.students.map(x => String(x.regNo || "").trim()).filter(Boolean));
+  const keyOf = x => [x.name, x.parentName, x.cls].map(v => String(v || "").trim().toLowerCase()).join("|");
+  const seen = new Set(S.students.map(keyOf));
+  let skipped = 0, noFee = 0;
+  const items = [];
+  rows.slice(1).forEach(r => {
+    const raw = k => col[k] != null ? r[col[k]] : "";
+    const g = k => String(raw(k) == null ? "" : raw(k)).trim();
+    const name = g("name"), cls = normClass(raw("cls"));
+    if(!name || !cls) return;
+    const regNo = g("regNo").replace(/\.0$/, "");
     const custom = g("monthlyFee") !== "";
-    const fee = custom ? Math.round(+g("monthlyFee").replace(/[^\d.]/g,"") || 0) : Math.round(+st.classFees[cls] || 0);
-    return { name:g("name"), cls, section:g("section"), parentName:g("parentName"), phone:g("phone"), monthlyFee:fee, feeMode: custom ? "custom" : "class",
-      openingBalance: Math.round(+g("openingBalance").replace(/[^\d.-]/g,"") || 0), otherDues:0, otherLabel:"", notes:"", joinMonth:"", active:true, payments:[], createdAt:new Date().toISOString() };
-  }).filter(x => x.name && x.cls);
-  status.innerHTML = `<p><b>${items.length} students</b> found. <button class="btn btn-primary btn-sm" id="imp-go">Import them</button></p><div class="progress" hidden><div style="width:0"></div></div>`;
-  $("#imp-go").addEventListener("click", async () => {
-    $("#imp-go").disabled = true; const bar = status.querySelector(".progress"); bar.hidden = false;
+    const clsFee = st.classFees[cls];
+    const fee = custom ? Math.round(+g("monthlyFee").replace(/[^\d.]/g, "") || 0) : Math.round(+clsFee || 0);
+    if(!custom && (clsFee == null || clsFee === "")) noFee++;
+    const prev = {}; [["Maths","prevMaths"],["English","prevEnglish"],["Science","prevScience"]].forEach(([l, k]) => { const v = g(k); if(v !== "") prev[l] = v.replace(/\.0$/, ""); });
+    const it = { name, cls, section: g("section"), regNo, serialNo: g("serialNo").replace(/\.0$/, ""),
+      parentName: g("parentName"), motherName: g("motherName"), occupation: g("occupation"), address: g("address"),
+      dob: normDate(raw("dob")), gender: normGender(g("gender")), bloodGroup: normBlood(g("bloodGroup")),
+      parentMobile: normPhoneText(raw("parentMobile")), phone: normPhoneText(raw("phone")) || normPhoneText(raw("parentMobile")),
+      studentMobile: normPhoneText(raw("studentMobile")), studentWhatsapp: normPhoneText(raw("studentWhatsapp")), email: g("email"),
+      schoolName: g("schoolName"), studyMode: normMode(g("studyMode")), admissionDate: normDate(raw("admissionDate")), notes: /^https?:/.test(g("remark")) ? "" : g("remark"),
+      prevMarks: prev, monthlyFee: fee, feeMode: custom ? "custom" : "class",
+      openingBalance: Math.round(+g("openingBalance").replace(/[^\d.-]/g, "") || 0), otherDues: 0, otherLabel: "", joinMonth: "",
+      active: true, payments: [], createdAt: new Date().toISOString() };
+    if((regNo && regs.has(regNo)) || seen.has(keyOf(it))){ skipped++; return; }
+    if(regNo) regs.add(regNo); seen.add(keyOf(it));
+    items.push(it);
+  });
+  status.innerHTML = `<p><b>${items.length} new students</b> found${skipped ? `, ${skipped} already in the register (skipped)` : ""}.${noFee ? ` <span style="color:var(--marigold)">${noFee} have no fee yet: set class fees in Settings first, or edit them after import.</span>` : ""}</p>
+    ${items.length ? `<button class="btn btn-primary btn-sm" id="imp-go">Import ${items.length} students</button><div class="progress" hidden style="margin-top:10px"><div style="width:0"></div></div>` : ""}`;
+  const go = $("#imp-go"); if(!go) return;
+  go.addEventListener("click", async () => {
+    go.disabled = true; const bar = status.querySelector(".progress"); bar.hidden = false;
     let done = 0;
     for(const it of items){
       const ok = await guardedWrite(() => store.setStudent(rid(), it));
@@ -1423,11 +2341,11 @@ async function handleCSV(file){
 }
 async function exportCSV(){
   const st = settings(); const key = sessionKey(st);
-  const head = ["Name","Class","Section","Parent","Phone","Monthly Fee","Previous Dues","Other Charges","Paid "+key,"Pending","Pending For","Status"];
+  const head = ["Reg No","Name","Class","Section","Father's Name","Mother's Name","Date of Birth","Blood Group","Parent WhatsApp","Parent Mobile","Address","School","Date of Admission","Monthly Fee","Previous Dues","Other Charges","Paid "+key,"Pending","Pending For","Status"];
   const lines = [head.join(",")];
   S.students.slice().sort((a,b) => classRank(a.cls) - classRank(b.cls) || a.name.localeCompare(b.name)).forEach(s => {
     const d = dues(s, st);
-    lines.push([s.name, s.cls, s.section, s.parentName, s.phone, feeOf(s,st), s.openingBalance||0, s.otherDues||0, d.paid, d.pending, d.pending>0?monthsText(s,d,st,"en"):"", s.active===false?"Left":"Studying"].map(csvCell).join(","));
+    lines.push([s.regNo, s.name, s.cls, s.section, s.parentName, s.motherName, s.dob, s.bloodGroup, s.phone, s.parentMobile, s.address, s.schoolName, s.admissionDate, feeOf(s,st), s.openingBalance||0, s.otherDues||0, d.paid, d.pending, d.pending>0?monthsText(s,d,st,"en"):"", s.active===false?"Left":"Studying"].map(csvCell).join(","));
   });
   lines.push(""); lines.push("Payments"); lines.push(["Date","Student","Class","Amount","Mode","Receipt","Session","Note"].join(","));
   const pays = []; S.students.forEach(s => (s.payments||[]).forEach(p => pays.push({s,p})));
@@ -1443,6 +2361,75 @@ async function exportCSV(){
     try { await S.downloads.save({filename: fname, data: csv}); return; } catch(e){ /* fall through to copy */ }
   }
   copyText(csv);
+}
+
+/* ---------- full backup / restore (.json) ---------- */
+async function exportBackup(btn){
+  const st = settings();
+  const label = btn ? btn.innerHTML : "";
+  if(btn){ btn.disabled = true; btn.textContent = "Collecting photos…"; }
+  try {
+    const blobs = {};
+    const keys = [];
+    if(st.logoV) keys.push("logo");
+    if(st.receiptImgV) keys.push("receipt-img");
+    S.students.forEach(x => { if(x.photoV) keys.push(photoKey(x.id)); });
+    for(let i = 0; i < keys.length; i++){
+      if(btn) btn.textContent = "Collecting photos " + (i+1) + "/" + keys.length + "…";
+      try { const v = await store.getBlob(keys[i]); if(v) blobs[keys[i]] = v; } catch(e){}
+    }
+    const data = {app: "school-fee-register", kind: "backup", version: 1, exported: new Date().toISOString(),
+      settings: S.settingsRaw || {}, students: S.students.map(x => Object.assign({}, x)), tests: S.tests.map(x => Object.assign({}, x)), blobs};
+    const name = (st.schoolName || "register").replace(/[^\w]+/g, "-").toLowerCase() + "-backup-" + ymd(new Date()) + ".json";
+    await saveFile(new Blob([JSON.stringify(data)], {type: "application/json"}), name);
+  } finally { if(btn){ btn.disabled = false; btn.innerHTML = label; } }
+}
+function restoreModal(){
+  openModal(`${modalHead("Restore from backup")}
+  <div class="modal-b">
+    <p style="margin:0">Choose a backup file (<b>.json</b>) made with <b>Download full backup</b>, or an import file prepared for you.</p>
+    <p class="small muted" style="margin:0">Students in the file are added. A student with the same ID as one already here is replaced. Nothing else is deleted.</p>
+    <div id="rs-status"></div>
+  </div>
+  <div class="modal-f"><button class="btn" data-act="close">Cancel</button><button class="btn btn-primary" id="rs-pick">${ICONS.upload}Choose backup file</button></div>`,
+  {onMount: r => {
+    r.querySelector("#rs-pick").addEventListener("click", () => {
+      const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json";
+      inp.addEventListener("change", async () => {
+        const f = inp.files && inp.files[0]; if(!f) return;
+        const box = r.querySelector("#rs-status");
+        let data;
+        try { data = JSON.parse(await f.text()); } catch(e){ box.innerHTML = `<p style="color:var(--bad)">That file isn't a backup this app can read.</p>`; return; }
+        if(!data || data.app !== "school-fee-register" || !Array.isArray(data.students)){ box.innerHTML = `<p style="color:var(--bad)">That file isn't a School Fee Register backup.</p>`; return; }
+        const nStu = data.students.length, nTests = (data.tests || []).length, nPay = data.students.reduce((a, x) => a + (x.payments || []).length, 0);
+        const nPics = Object.keys(data.blobs || {}).length;
+        const clash = data.students.filter(x => S.students.some(y => y.id === x.id)).length;
+        box.innerHTML = `<div class="card" style="box-shadow:none"><div class="card-b section-gap" style="gap:8px">
+          <div><b>${h(f.name)}</b></div>
+          <div class="small">${nStu} students · ${nPay} payments · ${nTests} weekly tests · ${nPics} pictures${data.settings ? " · settings" : ""}</div>
+          ${clash ? `<div class="small" style="color:var(--marigold)">${clash} of these students are already here and will be replaced.</div>` : ""}
+          ${data.settings ? `<label class="radio"><input type="checkbox" id="rs-settings" checked> <span>Also use the settings from this file (name, address, classes, subjects, fees, messages, pictures)</span></label>` : ""}
+          <div class="progress" hidden><div style="width:0"></div></div>
+          <button class="btn btn-primary" id="rs-go">Restore ${nStu} students</button>
+        </div></div>`;
+        box.querySelector("#rs-go").addEventListener("click", async e => {
+          const go = e.currentTarget; go.disabled = true;
+          const bar = box.querySelector(".progress"); bar.hidden = false;
+          const useSettings = !!(data.settings && box.querySelector("#rs-settings") && box.querySelector("#rs-settings").checked);
+          const blobs = Object.entries(data.blobs || {}).filter(([k]) => useSettings || k.startsWith("photo-"));
+          const steps = blobs.length + nStu + nTests + (useSettings ? 1 : 0); let done = 0;
+          const tick = () => { done++; bar.firstElementChild.style.width = (done / steps * 100) + "%"; go.textContent = "Restoring " + done + " of " + steps + "…"; };
+          for(const [k, v] of blobs){ if(!(await guardedWrite(() => store.putBlob(k, v)))) { go.textContent = "Stopped. Try again."; return; } tick(); }
+          if(useSettings){ if(!(await guardedWrite(() => store.setSettings(Object.assign({}, data.settings))))) return; tick(); }
+          for(const x of data.students){ const doc = Object.assign({}, x); const id = doc.id; delete doc.id; if(!id || !(await guardedWrite(() => store.setStudent(id, doc)))){ go.textContent = "Stopped after " + done + ". Try again."; return; } tick(); }
+          for(const x of (data.tests || [])){ const doc = Object.assign({}, x); const id = doc.id; delete doc.id; if(!id || !(await guardedWrite(() => store.setDoc("tests", id, doc)))) return; tick(); }
+          BLOB_CACHE.clear();
+          closeModal(); toast("Restored " + nStu + " students");
+        });
+      }, {once: true});
+      inp.click();
+    });
+  }});
 }
 
 /* ---------- new session ---------- */
@@ -1488,7 +2475,7 @@ function newSessionModal(){
 }
 
 /* ---------- render ---------- */
-function render(){
+function render(force){
   renderShell();
   const main = $("#main");
   if(S.needLogin){ main.innerHTML = viewLogin(); main.dataset.route = "login"; return; }
@@ -1497,19 +2484,24 @@ function render(){
   }
   const focusId = document.activeElement && document.activeElement.id;
   const selStart = document.activeElement && document.activeElement.selectionStart;
-  const views = {dashboard:viewDashboard, students:viewStudents, pending:viewPending, payments:viewPayments, settings:viewSettings};
-  if(S.route === "settings" && main.dataset.route === "settings" && main.contains(document.activeElement) && document.activeElement.matches("input,textarea,select")){
-    return; /* don't wipe a settings form mid-edit when data refreshes */
+  const views = {dashboard:viewDashboard, students:viewStudents, pending:viewPending, payments:viewPayments, marks:viewMarks, birthdays:viewBirthdays, settings:viewSettings};
+  if(!force && (S.route === "settings" || S.route === "marks") && main.dataset.route === S.route &&
+     (S.dirty || (main.contains(document.activeElement) && document.activeElement.matches("input,textarea,select")))){
+    return; /* don't wipe a form or unsaved marks when data refreshes from another device */
   }
   main.innerHTML = (views[S.route] || viewDashboard)();
   main.dataset.route = S.route;
+  hydratePhotos(main);
   if(S.route === "settings"){
+    hydrateSettingsPics();
     if(S.mode === "local" && !S.localInfo && !S.infoLoading){ S.infoLoading = true; loadLocalInfo().then(() => { S.infoLoading = false; if(S.localInfo){ if(document.activeElement) document.activeElement.blur(); render(); } }); }
     drawQR();
   }
   if(focusId){ const el = document.getElementById(focusId); if(el && el.matches("input[type=search]")){ el.focus(); try{ el.setSelectionRange(selStart, selStart); }catch(e){} } }
 }
+window.addEventListener("beforeunload", e => { if(S.dirty){ e.preventDefault(); e.returnValue = ""; } });
 function route(){
+  if(S.dirty){ S.dirty = false; toast("Unsaved marks were discarded."); }
   const r = (location.hash || "").replace("#","");
   S.route = ROUTES.some(x => x.id === r) ? r : "dashboard";
   render(); window.scrollTo(0,0);
@@ -1523,16 +2515,42 @@ document.addEventListener("click", async e => {
   const act = el.dataset.act, id = el.dataset.id;
   if(act === "modal-bg"){ if(e.target === el) closeModal(); return; }
   if(act === "close"){ closeModal(); return; }
+  if(act === "more"){
+    e.preventDefault();
+    const bc = birthdaysOn(new Date()).length;
+    openModal(`${modalHead("More")}<div class="modal-b more-list">${ROUTES.filter(r => !r.tab).map(r => `<a href="#${r.id}" data-act="close" class="more-item">${ICONS[r.icon]}<span>${r.label}</span>${r.id==="birthdays"&&bc?`<span class="chip mar">${bc} today</span>`:""}</a>`).join("")}</div>`);
+    return;
+  }
   if(act === "add-student"){ studentForm(null); return; }
   if(act === "edit-student"){ studentForm(S.students.find(s => s.id === id)); return; }
   if(act === "open-student"){ studentDetail(id); return; }
   if(act === "pay"){ payForm(id); return; }
   if(act === "receipt"){ receiptModal(id, el.dataset.pid); return; }
+  if(act === "idcard"){ idCardModal(id); return; }
+  if(act === "idcards"){ bulkIdCards(el); return; }
+  if(act === "bcard"){ birthdayModal(id); return; }
+  if(act === "mtab"){ if(S.dirty){ toast("Save or discard the marks you typed first."); return; } S.f.mtab = el.dataset.tab; render(true); return; }
+  if(act === "mk-save"){ saveExamMarks(el); return; }
+  if(act === "mk-discard"){ setDirty(false); render(true); return; }
+  if(act === "test-new"){ testModal(null); return; }
+  if(act === "test-open"){ testModal(el.dataset.tid); return; }
   if(act === "bulk-receipts"){ bulkReceipts(el); return; }
   if(act === "pay-pick"){ payPicker(); return; }
   if(act === "import"){ importModal(); return; }
   if(act === "pick-csv"){ $("#csvFile").value = ""; $("#csvFile").click(); return; }
   if(act === "export"){ exportCSV(); return; }
+  if(act === "backup"){ exportBackup(el); return; }
+  if(act === "restore"){ restoreModal(); return; }
+  if(act === "pic-upload" || act === "pic-remove"){
+    const key = el.dataset.key; const vkey = key === "logo" ? "logoV" : "receiptImgV";
+    if(act === "pic-remove"){ if(await guardedWrite(() => store.deleteBlob(key))) await saveSettings({[vkey]: 0}); render(); return; }
+    const f = await pickImageFile(); if(!f) return;
+    try {
+      const data = key === "logo" ? await fileToPicture(f, 500, 500) : await fileToPicture(f, 1400, 700);
+      if(await guardedWrite(() => store.putBlob(key, data))){ BLOB_CACHE.clear(); await saveSettings({[vkey]: Date.now()}); render(); }
+    } catch(x){ toast(x.message || "Couldn't read that picture."); }
+    return;
+  }
   if(act === "copy"){ copyText(el.dataset.text); return; }
   if(act === "new-session"){ newSessionModal(); return; }
   if(act === "reminded"){
@@ -1610,26 +2628,52 @@ function updatePreview(){
   const sample = S.students.find(s => s.active !== false) || {name:"Aarav Sharma", parentName:"Mr. Sharma", cls:"5", monthlyFee:1200, payments:[]};
   pv.textContent = reminderText(sample, st, lang);
 }
+document.addEventListener("change", e => {
+  if(e.target.matches("#form-classes input[name=cls]")){ const r = document.querySelector(`.subj-row[data-cls="${e.target.value}"]`); if(r) r.hidden = !e.target.checked; }
+});
+document.addEventListener("keydown", e => {
+  if(e.key !== "Enter" || !e.target.matches("input.mk")) return;
+  e.preventDefault();
+  const scope = e.target.closest("table, .tm-grid"); if(!scope) return;
+  const r = +e.target.dataset.r, c = +e.target.dataset.c;
+  const next = scope.querySelector(`input.mk[data-r="${r+1}"][data-c="${c}"]`) || scope.querySelector(`input.mk[data-r="0"][data-c="${c+1}"]`);
+  if(next){ next.focus(); next.select(); }
+});
 document.addEventListener("input", e => {
+  if(e.target.matches("#marks-grid input.mk")){ setDirty(true); updateMarkRow(e.target.closest("tr")); return; }
+  if(e.target.matches(".tm-grid input.mk")){ const m = parseMark(e.target.value, +($("#tf-max") || {}).value || 0); e.target.classList.toggle("bad", m === false); return; }
   const f = e.target.dataset.filter;
-  if(f){ S.f[f] = f === "showLeft" ? e.target.value === "1" : e.target.value; render(); return; }
+  if(f){
+    if(S.dirty && e.target.closest("#marks-filters")){ toast("Save or discard the marks you typed first."); e.target.value = S.f[f]; return; }
+    S.f[f] = f === "showLeft" ? e.target.value === "1" : e.target.value; render(true); return;
+  }
   if(e.target.matches("textarea[data-tpl]")) updatePreview();
 });
 document.addEventListener("submit", async e => {
   const id = e.target.id;
   if(id === "form-school"){
     e.preventDefault(); const v = Object.fromEntries(new FormData(e.target).entries());
-    const patch = { schoolName: v.schoolName.trim() || "My School", schoolPhone: v.schoolPhone.trim(), schoolAddress: v.schoolAddress.trim(), signatory: v.signatory.trim(), receiptNote: v.receiptNote.trim(), startYear: +v.startYear, startMonth: +v.startMonth, cycle: +v.cycle, dueDay: Math.min(28, Math.max(1, +v.dueDay || 1)) };
+    const patch = { schoolName: v.schoolName.trim() || "My School", regNo: v.regNo.trim(), idValidUntil: v.idValidUntil || "", schoolPhone: v.schoolPhone.trim(), schoolAddress: v.schoolAddress.trim(), signatory: v.signatory.trim(), receiptNote: v.receiptNote.trim(), startYear: +v.startYear, startMonth: +v.startMonth, cycle: +v.cycle, dueDay: Math.min(28, Math.max(1, +v.dueDay || 1)) };
     if(await saveSettings(patch)){ S.settingsRaw = Object.assign({}, S.settingsRaw||{}, patch); document.activeElement.blur(); render(); }
   }
   if(id === "form-fees"){
-    e.preventDefault(); const fees = {};
-    e.target.querySelectorAll("input").forEach(i => { if(i.value !== "") fees[i.name] = Math.round(+i.value); });
-    if(await saveSettings({classFees: fees})){ S.settingsRaw = Object.assign({}, S.settingsRaw||{}, {classFees: fees}); }
+    e.preventDefault(); const fees = Object.assign({}, settings().classFees);
+    e.target.querySelectorAll("input").forEach(i => { if(i.value !== "") fees[i.name] = Math.round(+i.value); else delete fees[i.name]; });
+    const monthRates = {}; e.target.querySelectorAll("select[name^=mr-]").forEach(x => { const r = +x.value; if(r !== 1) monthRates[x.name.slice(3)] = r; });
+    if(await saveSettings({classFees: fees, monthRates})){ S.settingsRaw = Object.assign({}, S.settingsRaw||{}, {classFees: fees, monthRates}); }
+  }
+  if(id === "form-classes"){
+    e.preventDefault();
+    const classes = [...e.target.querySelectorAll("input[name=cls]:checked")].map(x => x.value);
+    if(!classes.length){ toast("Pick at least one class"); return; }
+    const subjects = {};
+    CLASS_ORDER.forEach(c => { const inp = e.target.querySelector(`input[name="subj-${c}"]`); if(inp){ const list = inp.value.split(",").map(x => x.trim()).filter(Boolean); if(list.length) subjects[c] = list; } });
+    const examMax = {}; EXAMS.forEach(x => { examMax[x.k] = Math.max(1, Math.round(+e.target.querySelector("#em-" + x.k).value || DEFAULT_SETTINGS.examMax[x.k])); });
+    if(await saveSettings({classes, subjects, examMax})){ S.settingsRaw = Object.assign({}, S.settingsRaw||{}, {classes, subjects, examMax}); document.activeElement && document.activeElement.blur(); render(); }
   }
   if(id === "form-msg"){
     e.preventDefault(); const v = Object.fromEntries(new FormData(e.target).entries());
-    const templates = {en:v.en, hi:v.hi, receipt_en:v.receipt_en, receipt_hi:v.receipt_hi};
+    const templates = {en:v.en, hi:v.hi, receipt_en:v.receipt_en, receipt_hi:v.receipt_hi, birthday_en:v.birthday_en, birthday_hi:v.birthday_hi};
     if(await saveSettings({templates})){ S.settingsRaw = Object.assign({}, S.settingsRaw||{}, {templates}); }
   }
 });
@@ -1643,7 +2687,12 @@ function dbStore(db){
     setStudent: (id, doc) => db.collection("students").doc(id).set(doc),
     updateStudent: (id, patch) => db.collection("students").doc(id).update(patch),
     deleteStudent: id => db.collection("students").doc(id).delete(),
-    setSettings: doc => db.doc("config/school").set(doc)
+    setSettings: doc => db.doc("config/school").set(doc),
+    setDoc: (col, id, doc) => db.collection(col).doc(id).set(doc),
+    deleteDoc: (col, id) => db.collection(col).doc(id).delete(),
+    getBlob: async key => { const d = await db.doc("blobs/" + key).get(); return d.exists ? (d.data().data || null) : null; },
+    putBlob: (key, data) => db.doc("blobs/" + key).set({data}),
+    deleteBlob: key => db.doc("blobs/" + key).delete()
   };
 }
 function localStore(){
@@ -1666,6 +2715,7 @@ function localStore(){
         rev = r.rev;
         S.students = (r.students || []).map(d => Object.assign({}, d, {payments: (d.payments || []).slice()}));
         S.settingsRaw = r.settings || null;
+        S.tests = r.tests || [];
         S.studentsLoaded = true; S.settingsLoaded = true;
       }
       S.loading = false; S.needLogin = false;
@@ -1683,7 +2733,12 @@ function localStore(){
     setStudent: (id, doc) => { applyLocal(() => { S.students = S.students.filter(x => x.id !== id).concat([Object.assign({id}, doc)]); }); return after(api("PUT", "/api/students/" + encodeURIComponent(id), doc)); },
     updateStudent: (id, patch) => { applyLocal(() => { const s = S.students.find(x => x.id === id); if(s) Object.assign(s, patch); }); return after(api("PATCH", "/api/students/" + encodeURIComponent(id), patch)); },
     deleteStudent: id => { applyLocal(() => { S.students = S.students.filter(x => x.id !== id); }); return after(api("DELETE", "/api/students/" + encodeURIComponent(id))); },
-    setSettings: doc => { S.settingsRaw = doc; return after(api("PUT", "/api/settings", doc)); }
+    setSettings: doc => { S.settingsRaw = doc; return after(api("PUT", "/api/settings", doc)); },
+    setDoc: (col, id, doc) => { if(col === "tests") applyLocal(() => { S.tests = S.tests.filter(x => x.id !== id).concat([Object.assign({id}, doc)]); }); return after(api("PUT", "/api/docs/" + col + "/" + encodeURIComponent(id), doc)); },
+    deleteDoc: (col, id) => { if(col === "tests") applyLocal(() => { S.tests = S.tests.filter(x => x.id !== id); }); return after(api("DELETE", "/api/docs/" + col + "/" + encodeURIComponent(id))); },
+    getBlob: async key => (await api("GET", "/api/blobs/" + encodeURIComponent(key))).data || null,
+    putBlob: (key, data) => api("PUT", "/api/blobs/" + encodeURIComponent(key), {data}),
+    deleteBlob: key => api("DELETE", "/api/blobs/" + encodeURIComponent(key))
   };
 }
 function viewLogin(){
@@ -1775,6 +2830,9 @@ route();
     if(err && err.code === "revoked") S.noDb = true; else S.offline = true;
     render();
   });
+  db.collection("tests").onSnapshot(snap => {
+    S.tests = snap.docs.map(d => Object.assign({id: d.id}, d.data())); render();
+  }, () => {});
   db.doc("config/school").onSnapshot(snap => {
     S.settingsRaw = snap.exists ? snap.data() : null; S.settingsLoaded = true; render();
   }, () => {});
