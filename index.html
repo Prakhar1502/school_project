@@ -948,7 +948,7 @@ function viewSettings(){
     <div class="card-h"><h2>Institute and session</h2></div>
     <div class="card-b fgrid">
       <div class="field"><label for="s-name">Institute name</label><input class="input" id="s-name" name="schoolName" value="${h(st.schoolName)}" required></div>
-      <div class="field"><label for="s-reg">Registration no. (optional)</label><input class="input" id="s-reg" name="regNo" value="${h(st.regNo||"")}" placeholder="1558"></div>
+      <div class="field"><label for="s-reg">Registration no. (optional)</label><input class="input" id="s-reg" name="regNo" value="${h(st.regNo||"")}" placeholder="e.g. 1234"></div>
       <div class="field full"><label for="s-addr">Address (printed on receipts and ID cards)</label><input class="input" id="s-addr" name="schoolAddress" value="${h(st.schoolAddress||"")}" placeholder="House no., Area, City – PIN"></div>
       <div class="field"><label for="s-phone">Phone numbers</label><input class="input" id="s-phone" name="schoolPhone" value="${h(st.schoolPhone)}" inputmode="tel" placeholder="98XXXXXXXX, 93XXXXXXXX"><span class="hint">Use {phone} in messages to include it</span></div>
       <div class="field"><label for="s-valid">ID cards valid until</label><input class="input" id="s-valid" name="idValidUntil" type="date" value="${h(st.idValidUntil||"")}"><span class="hint">Leave empty to use the end of the session</span></div>
