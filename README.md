@@ -20,11 +20,11 @@ There are two ways to run it, with the same app either way:
 
 ## Features
 
-- **Students:** registration details (father, mother, DOB, blood group, school, contacts, address), photos taken on the phone, and Reg. no. Import straight from a Google Form / Excel sheet (.xlsx or CSV); students already in the register are skipped. Mark students who leave; their history is kept.
-- **Fees:** class fee or a custom fee per student, monthly/quarterly/yearly collection, **half-fee or no-fee months** (e.g. May–June), payments linked to a month (like a paper register) or cleared oldest-first, previous dues, mid-session admissions, new-session carry-forward.
+- **Students:** a Student ID (year of admission + 4 digits, e.g. 2026-0001), registration details (father, mother, DOB, blood group, school, contacts, address), photos taken on the phone, and Reg. no. Import straight from a Google Form / Excel sheet (.xlsx or CSV); students already in the register are skipped. Mark students who leave; their history is kept.
+- **Fees:** class fee or a custom fee per student, monthly/quarterly/yearly collection, **half-fee or no-fee months** (e.g. May–June), a custom fee or a break for any single month, payments linked to one or several months (advance fees) or cleared oldest-first, editable payments (amount, date, cash/online), previous dues, mid-session admissions, leave-and-return, new-session carry-forward.
 - **Pending fees and WhatsApp reminders** in English or Hindi, one tap per parent.
 - **Receipts (PDF):** month-by-month table with dates and modes, total received, balance, amount in words, your logo at the top and a picture (e.g. payment QR codes) at the bottom. Download one, or a whole period as one PDF.
-- **Marks:** FA 1–4, Half Yearly and Final per subject (subjects set per class), totals, %, class average, and a WhatsApp message with a student's marks. **Weekly tests** with their own marks list.
+- **Weekly tests:** pick a class and subject to get a grid (students × tests), add a column per test, type marks, see averages, and send each parent their child's result on WhatsApp. **School exam marks** (FA 1–4, Half Yearly, Final) are stored per subject for records.
 - **ID cards:** real card size (85.6 × 54 mm) with photo, blood group and validity date; one card as PNG/PDF, or a whole class on A4 sheets (10 per page) to print and cut.
 - **Birthdays:** today and upcoming, a printable/shareable birthday card with the student's photo, and a WhatsApp wish.
 - **Dashboard:** collected vs pending, collection by month, pending by class, today's birthdays.
